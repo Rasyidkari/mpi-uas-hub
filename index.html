@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nūr al-‘Ilm — Interactive UAS Hub: Manajemen Pemasaran Islam (ECBI600002)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f6f8f7;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --secondary: #eef4f1;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #0f766e;
+      --chart-2: #0284c7;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #059669;
+    }
+
+    .soft-primary { background-color: color-mix(in srgb, var(--primary) 12%, transparent); }
+    .soft-success { background-color: color-mix(in srgb, var(--success) 13%, transparent); }
+    .soft-warning { background-color: color-mix(in srgb, var(--warning) 14%, transparent); }
+    .soft-error { background-color: color-mix(in srgb, var(--error) 12%, transparent); }
+    .soft-chart1 { background-color: color-mix(in srgb, var(--chart-1) 14%, transparent); }
+    .soft-chart2 { background-color: color-mix(in srgb, var(--chart-2) 14%, transparent); }
+    .soft-chart3 { background-color: color-mix(in srgb, var(--chart-3) 14%, transparent); }
+    .soft-chart4 { background-color: color-mix(in srgb, var(--chart-4) 14%, transparent); }
+    .soft-chart5 { background-color: color-mix(in srgb, var(--chart-5) 14%, transparent); }
+    .soft-chart6 { background-color: color-mix(in srgb, var(--chart-6) 14%, transparent); }
+
+    .mind-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .mind-node:hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--primary) 30%, transparent));
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .flashcard-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 min-w-0">
+
+    <!-- HEADER & PROGRESS -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold soft-primary text-[var(--primary)] border border-[var(--border)]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              Nūr al-‘Ilm · Interactive Study Hub
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">FEB UI · S1 Bisnis Islam · ECBI600002</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Manajemen Pemasaran Islam — Paruh UAS (Week 8–13)
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Peta visual, bedah <span class="italic">first-principles</span>, simulator harga, kamus bahasa &amp; istilah, lab kasus <span class="font-medium text-[var(--foreground)]">Toulmin Model</span>, dan kuis HOTS untuk persiapan UAS Rasyid.
+          </p>
+        </div>
+
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 sm:min-w-[230px] space-y-2 shrink-0">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-[var(--foreground)]">Progres Kuasai UAS</span>
+            <span id="progress-label" class="font-mono font-bold text-[var(--primary)]">0 / 6 Minggu (0%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+            <div id="progress-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Skor Kuis Terbaik: <strong id="best-quiz-score" class="text-[var(--foreground)]">-</strong></span>
+            <button id="reset-progress-btn" class="text-xs underline hover:text-[var(--foreground)] cursor-pointer">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN NAVIGATION TABS -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-t border-[var(--border)] pt-3" role="tablist">
+        <button data-tab="map" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>🗺️</span> Peta &amp; Mindmap
+        </button>
+        <button data-tab="weeks" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>📚</span> Bedah Week 8–13
+        </button>
+        <button data-tab="lab" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>🧮</span> Lab Pricing &amp; Matriks
+        </button>
+        <button data-tab="glossary" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>📖</span> Kamus &amp; Flashcards
+        </button>
+        <button data-tab="toulmin" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>⚖️</span> Toulmin Case Lab
+        </button>
+        <button data-tab="quiz" class="main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span>🎯</span> Kuis HOTS (12 Soal)
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== TAB 1: MAP & HELICOPTER VIEW ==================== -->
+    <section id="tab-map" class="tab-panel space-y-5">
+      <!-- Versi Sederhana -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+          <span>💡</span> Versi Sederhana Paruh UAS
+        </div>
+        <p class="text-sm leading-relaxed text-[var(--foreground)]">
+          Kalau Paruh UTS fokus pada <strong>merancang produk &amp; memahami konsumen Muslim</strong>, maka Paruh UAS membedah <strong>bagaimana nilai halal itu dihargai secara adil (W8), diantarkan tanpa terkontaminasi (W9), dikomunikasikan sebagai janji yang jujur (W10), diakselerasi di ruang digital &amp; AI yang amanah (W11), dibawa menembus pasar global (W12), dan dijaga keberlanjutannya demi kemaslahatan generasi mendatang (W13)</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive SVG Mindmap -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🗺️ Interactive Visual Mindmap — Alur Sebab-Akibat Week 8–13</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Klik kotak minggu mana pun pada peta di bawah untuk melihat ringkasan cepat dan melompat ke bedah materinya.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-lg soft-primary text-[var(--primary)] font-medium self-start">Klik node untuk inspeksi 👆</span>
+        </div>
+
+        <div class="w-full overflow-x-auto pb-2">
+          <svg id="master-mindmap" viewBox="0 0 980 420" class="w-full min-w-[720px] h-auto select-none">
+            <defs>
+              <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)"></path>
+              </marker>
+            </defs>
+
+            <!-- Connectors from Core to 6 Weeks -->
+            <path d="M 490 88 C 490 130, 145 105, 145 152" fill="none" stroke="var(--chart-1)" stroke-width="2.2" stroke-opacity="0.7" />
+            <path d="M 490 88 C 490 125, 380 112, 380 152" fill="none" stroke="var(--chart-2)" stroke-width="2.2" stroke-opacity="0.7" />
+            <path d="M 490 88 C 490 125, 600 112, 600 152" fill="none" stroke="var(--chart-3)" stroke-width="2.2" stroke-opacity="0.7" />
+            <path d="M 490 88 C 490 130, 835 105, 835 152" fill="none" stroke="var(--chart-4)" stroke-width="2.2" stroke-opacity="0.7" />
+
+            <!-- Inter-week Flow Arrows (Top row W8 -> W9 -> W10 -> W11 -> W12 -> W13) -->
+            <line x1="248" y1="202" x2="275" y2="202" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrowHead)" />
+            <line x1="482" y1="202" x2="508" y2="202" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrowHead)" />
+            <line x1="712" y1="202" x2="738" y2="202" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrowHead)" />
+
+            <!-- Downward connectors to Row 2 (W12 & W13) -->
+            <path d="M 835 252 C 835 285, 675 275, 675 304" fill="none" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrowHead)" />
+            <line x1="550" y1="354" x2="435" y2="354" stroke="var(--muted-foreground)" stroke-width="2" marker-end="url(#arrowHead)" />
+            <path d="M 190 354 C 110 354, 110 285, 145 256" fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowHead)" />
+
+            <!-- Core Hub Node -->
+            <g class="mind-node" onclick="inspectNode('core')">
+              <rect x="295" y="18" width="390" height="70" rx="16" fill="var(--primary)" />
+              <text x="490" y="47" text-anchor="middle" fill="var(--primary-foreground)" font-size="15" font-weight="700">☀️ MANAJEMEN PEMASARAN ISLAM (UAS)</text>
+              <text x="490" y="69" text-anchor="middle" fill="var(--primary-foreground)" font-size="12" opacity="0.92">Mesin: Kotler &amp; Sachdev · Kompas: Syariah, Alserhan &amp; Falah</text>
+            </g>
+
+            <!-- Week 8 -->
+            <g class="mind-node" onclick="inspectNode('w8')">
+              <rect x="42" y="152" width="206" height="100" rx="14" fill="var(--background)" stroke="var(--chart-1)" stroke-width="2.5" />
+              <rect x="42" y="152" width="206" height="28" rx="12" fill="var(--chart-1)" opacity="0.18" />
+              <text x="145" y="171" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 8 · PRICING</text>
+              <text x="145" y="198" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">Koridor Harga &amp; Covenant</text>
+              <text x="145" y="218" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Kotler Ch. 10–11 · Alserhan 4</text>
+              <text x="145" y="238" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">BEP · Muhtasib · Anti-Ihtikar</text>
+            </g>
+
+            <!-- Week 9 -->
+            <g class="mind-node" onclick="inspectNode('w9')">
+              <rect x="278" y="152" width="204" height="100" rx="14" fill="var(--background)" stroke="var(--chart-2)" stroke-width="2.5" />
+              <rect x="278" y="152" width="204" height="28" rx="12" fill="var(--chart-2)" opacity="0.18" />
+              <text x="380" y="171" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 9 · PLACE &amp; HALAL</text>
+              <text x="380" y="198" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">Channels &amp; Halal Logistics</text>
+              <text x="380" y="218" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Kotler Ch. 12–13 · Alserhan 6</text>
+              <text x="380" y="238" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Omni-Channel · Halal Hubs</text>
+            </g>
+
+            <!-- Week 10 -->
+            <g class="mind-node" onclick="inspectNode('w10')">
+              <rect x="510" y="152" width="202" height="100" rx="14" fill="var(--background)" stroke="var(--chart-3)" stroke-width="2.5" />
+              <rect x="510" y="152" width="202" height="28" rx="12" fill="var(--chart-3)" opacity="0.18" />
+              <text x="611" y="171" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 10 · PROMOTION</text>
+              <text x="611" y="198" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">IMC &amp; Promosi = Janji</text>
+              <text x="611" y="218" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Kotler Ch. 14–16 · Alserhan 5</text>
+              <text x="611" y="238" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Holy Marketers · Accountability</text>
+            </g>
+
+            <!-- Week 11 -->
+            <g class="mind-node" onclick="inspectNode('w11')">
+              <rect x="740" y="152" width="204" height="100" rx="14" fill="var(--background)" stroke="var(--chart-4)" stroke-width="2.5" />
+              <rect x="740" y="152" width="204" height="28" rx="12" fill="var(--chart-4)" opacity="0.18" />
+              <text x="842" y="171" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 11 · DIGITAL 2026</text>
+              <text x="842" y="198" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">Digital &amp; Muamalah AI</text>
+              <text x="842" y="218" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Sachdev 1 · Kotler 17 · MUI</text>
+              <text x="842" y="238" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">UU PDP · Wakalah · No Tadlis</text>
+            </g>
+
+            <!-- Week 12 -->
+            <g class="mind-node" onclick="inspectNode('w12')">
+              <rect x="550" y="304" width="250" height="98" rx="14" fill="var(--background)" stroke="var(--chart-5)" stroke-width="2.5" />
+              <rect x="550" y="304" width="250" height="28" rx="12" fill="var(--chart-5)" opacity="0.18" />
+              <text x="675" y="323" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 12 · GLOBAL MARKETPLACE</text>
+              <text x="675" y="350" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">Standardize Sharia, Adapt Culture</text>
+              <text x="675" y="370" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Kotler Ch. 19 · Handbook Ch. 12</text>
+              <text x="675" y="390" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Entry Mode · Glocalization · Crossover</text>
+            </g>
+
+            <!-- Week 13 -->
+            <g class="mind-node" onclick="inspectNode('w13')">
+              <rect x="190" y="304" width="242" height="98" rx="14" fill="var(--background)" stroke="var(--chart-6)" stroke-width="2.5" />
+              <rect x="190" y="304" width="242" height="28" rx="12" fill="var(--chart-6)" opacity="0.18" />
+              <text x="311" y="323" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">WEEK 13 · SUSTAINABILITY &amp; ETHICS</text>
+              <text x="311" y="350" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="600">Khalifah, Maqashid &amp; Falah</text>
+              <text x="311" y="370" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Kotler Ch. 20 · Handbook Ch. 2</text>
+              <text x="311" y="390" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">5 Aksioma Etika · Anti-Fasad</text>
+            </g>
+
+            <!-- Feedback Loop Label -->
+            <text x="94" y="318" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-style="italic">Kompas moral</text>
+            <text x="94" y="334" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-style="italic">menjaga 4P</text>
+          </svg>
+        </div>
+
+        <!-- Inspector Box -->
+        <div id="mindmap-inspector" class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]" id="insp-badge">INTI PARUH UAS</div>
+            <h3 class="text-sm sm:text-base font-bold" id="insp-title">End-to-End Islamic Marketing Value System</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]" id="insp-desc">Klik salah satu node (Week 8 s.d. Week 13) pada mindmap di atas untuk melihat inti materi, relasi lintas bab, dan tombol akses cepat ke bedah lengkapnya.</p>
+          </div>
+          <button id="insp-action-btn" onclick="openWeekFromMap('w8')" class="shrink-0 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">
+            Mulai dari Week 8 →
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Critical Slide Alerts -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-xs font-bold soft-warning text-[var(--warning)]">⚠️ RADAR KOREKSI SLIDE KELAS</span>
+          <h2 class="text-sm sm:text-base font-bold">3 Kekeliruan Kecil pada Slide Kelompok yang Wajib Kamu Waspadai Saat UAS</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--warning)]">Week 9 · Slide 27 (Kel. 5)</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]">
+              Tertulis label <em>"Negara non-Muslim yang sedang memperkuat diri"</em> untuk <strong>Malaysia, Dubai, dan Turki</strong>. Yang benar: ketiganya adalah <strong>hub mayoritas Muslim</strong>, sedangkan negara non-Muslim pemain utama halal global adalah <strong>Brasil, Selandia Baru, dan Belanda (Port of Rotterdam)</strong>.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--warning)]">Week 10 · Slide 4 &amp; 26 (Kel. 8)</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]">
+              Deskripsi <strong>Promosi Penjualan</strong> dan <strong>Penjualan Personal</strong> tertukar kotak. Yang benar: <em>Sales Promotion</em> = insentif jangka pendek (kupon/diskon asli tanpa markup &amp; bebas judi); <em>Personal Selling</em> = interaksi langsung (bertindak sebagai penasihat tulus, anti <em>hard-selling</em>).
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--warning)]">Week 11 · Slide 10 (Kel. 3)</div>
+            <p class="text-xs leading-relaxed text-[var(--foreground)]">
+              Poin di bawah kotak <strong>CRM</strong> terduplikasi dari poin <em>Perilaku Konsumen Digital</em>. Gunakan definisi presisi: <strong>CRM</strong> = pengelolaan data &amp; relasi pelanggan untuk <em>Customer Lifetime Value</em>; <strong>CEM</strong> = pengelolaan pengalaman total di semua titik sentuh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BEDAH MATERI WEEK 8-13 ==================== -->
+    <section id="tab-weeks" class="tab-panel hidden space-y-4">
+      <!-- Week Selector Strip -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="week-pills"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">Filter Lensa:</span>
+            <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
+              <button data-lens="all" class="lens-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Semua</button>
+              <button data-lens="conv" class="lens-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Konvensional</button>
+              <button data-lens="islam" class="lens-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Syariah / Islam</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Week Content Container -->
+      <div id="week-detail-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: LAB PRICING & MATRIKS ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-5">
+      <!-- Pricing BEP & Corridor Simulator -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">🧮 Simulator Interaktif · Week 8 (Kotler Ch. 10 &amp; Alserhan Ch. 4)</span>
+            <h2 class="text-base sm:text-lg font-bold">Kalkulator Koridor Harga, BEP, Target Profit &amp; Radar Keadilan Syariah</h2>
+          </div>
+          <button onclick="resetPricingPreset()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">
+            Muat Kasus Harlan + Holden
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Sliders -->
+          <div class="lg:col-span-5 space-y-4 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="sim-fc" class="font-medium text-[var(--muted-foreground)]">Biaya Tetap / Bulan (Fixed Cost)</label>
+                <span id="val-fc" class="font-mono font-bold">Rp3.000.000</span>
+              </div>
+              <input id="sim-fc" type="range" min="1000000" max="15000000" step="500000" value="3000000" class="w-full accent-[var(--primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="sim-vc" class="font-medium text-[var(--muted-foreground)]">Biaya Variabel / Unit (Price Floor)</label>
+                <span id="val-vc" class="font-mono font-bold">Rp48.333</span>
+              </div>
+              <input id="sim-vc" type="range" min="10000" max="70000" step="500" value="48500" class="w-full accent-[var(--primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="sim-price" class="font-medium text-[var(--muted-foreground)]">Harga Jual / Unit (Price)</label>
+                <span id="val-price" class="font-mono font-bold text-[var(--primary)]">Rp62.000</span>
+              </div>
+              <input id="sim-price" type="range" min="15000" max="110000" step="1000" value="62000" class="w-full accent-[var(--primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="sim-target" class="font-medium text-[var(--muted-foreground)]">Target Laba / Bulan (Target EBIT)</label>
+                <span id="val-target" class="font-mono font-bold">Rp2.000.000</span>
+              </div>
+              <input id="sim-target" type="range" min="500000" max="10000000" step="500000" value="2000000" class="w-full accent-[var(--primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <label for="sim-vol" class="font-medium text-[var(--muted-foreground)]">Estimasi Penjualan (Unit / Bulan)</label>
+                <span id="val-vol" class="font-mono font-bold">500 cup</span>
+              </div>
+              <input id="sim-vol" type="range" min="50" max="1200" step="10" value="500" class="w-full accent-[var(--primary)]" />
+            </div>
+          </div>
+
+          <!-- Readouts & Visual Bar Chart -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Margin Kontribusi</div>
+                <div id="out-cm" class="text-sm sm:text-base font-mono font-bold mt-1">-</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Volume Impas (BEP)</div>
+                <div id="out-bep" class="text-sm sm:text-base font-mono font-bold mt-1">-</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Unit Target Laba</div>
+                <div id="out-tvol" class="text-sm sm:text-base font-mono font-bold mt-1">-</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-xs text-[var(--muted-foreground)]">Proyeksi Laba/Bln</div>
+                <div id="out-profit" class="text-sm sm:text-base font-mono font-bold mt-1">-</div>
+              </div>
+            </div>
+
+            <!-- Syariah & Corridor Status Banner -->
+            <div id="sim-syariah-box" class="p-3.5 rounded-xl border border-[var(--border)] text-xs leading-relaxed space-y-1"></div>
+
+            <!-- Dynamic Price Corridor Visual SVG -->
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">Visualisasi Koridor Harga &amp; Rasio Markup</span>
+                <span id="out-markup" class="font-mono font-bold text-[var(--primary)]">Markup: -</span>
+              </div>
+              <svg id="corridor-svg" viewBox="0 0 600 110" class="w-full h-auto"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Matrix: Conventional vs Islamic -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">⚡ Cheat Sheet H-1 UAS</span>
+            <h2 class="text-base sm:text-lg font-bold">Matriks Komparasi: Konvensional vs. Pemasaran Islam (Week 8–13)</h2>
+          </div>
+          <select id="matrix-filter" class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">
+            <option value="all">Tampilkan Semua Minggu (W8–W13)</option>
+            <option value="w8">Week 8 — Pricing</option>
+            <option value="w9">Week 9 — Channels &amp; Halal Logistics</option>
+            <option value="w10">Week 10 — IMC &amp; Promotion</option>
+            <option value="w11">Week 11 — Digital Marketing 2026</option>
+            <option value="w12">Week 12 — Global Marketplace</option>
+            <option value="w13">Week 13 — Sustainable &amp; Ethics</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px] text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 px-3 font-bold w-36">Minggu &amp; Fokus</th>
+                <th class="py-2.5 px-3 font-bold">Pemasaran Konvensional (Kotler / Sachdev)</th>
+                <th class="py-2.5 px-3 font-bold">Nilai Tambah &amp; Filter Pemasaran Islam</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KAMUS ISTILAH & FLASHCARDS ==================== -->
+    <section id="tab-glossary" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">📖 Kamus Istilah Kunci (Secara Bahasa &amp; Secara Istilah)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">30 kosakata unik &amp; istilah syariah/pemasaran lintas Week 8–13. Bisa dicari atau dilatih dengan Mode Flashcard!</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-[var(--border)] p-0.5 bg-[var(--background)] text-xs">
+              <button id="mode-list-btn" onclick="setGlossaryMode('list')" class="px-3 py-1.5 rounded-lg font-semibold cursor-pointer">📋 Daftar Kamus</button>
+              <button id="mode-card-btn" onclick="setGlossaryMode('flashcard')" class="px-3 py-1.5 rounded-lg font-semibold cursor-pointer">🃏 Mode Flashcard</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="glossary-search" type="text" placeholder="Cari istilah (misal: Muhtasib, Tadlis, Wakalah, GEO, Fasad...)" class="flex-1 px-3.5 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          <select id="glossary-week-filter" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--foreground)]">
+            <option value="all">Semua Minggu (30 Istilah)</option>
+            <option value="w8">Week 8 — Pricing</option>
+            <option value="w9">Week 9 — Channels &amp; Halal</option>
+            <option value="w10">Week 10 — IMC &amp; Promotion</option>
+            <option value="w11">Week 11 — Digital 2026</option>
+            <option value="w12">Week 12 — Global</option>
+            <option value="w13">Week 13 — Ethics &amp; Sustainability</option>
+          </select>
+        </div>
+
+        <!-- List View -->
+        <div id="glossary-list-view" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <!-- Flashcard View -->
+        <div id="glossary-flashcard-view" class="hidden space-y-4 pt-2">
+          <div class="max-w-xl mx-auto space-y-4">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span id="fc-counter">Kartu 1 / 30</span>
+              <span>Klik kartu untuk membalik ↻</span>
+            </div>
+
+            <div class="cursor-pointer" style="perspective: 1000px;" onclick="flipFlashcard()">
+              <div id="flashcard-inner" class="flashcard-inner relative w-full min-h-[250px]">
+                <!-- Front -->
+                <div class="flashcard-face absolute inset-0 bg-[var(--background)] border-2 border-[var(--primary)] rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3">
+                  <span id="fc-week" class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-primary text-[var(--primary)]">WEEK 8</span>
+                  <h3 id="fc-term" class="text-xl sm:text-2xl font-bold text-[var(--foreground)]">Muhtasib</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">Coba sebutkan definisinya secara bahasa dan secara istilah, lalu klik kartu untuk cek jawaban!</p>
+                </div>
+                <!-- Back -->
+                <div class="flashcard-face flashcard-back absolute inset-0 bg-[var(--card)] border-2 border-[var(--success)] rounded-2xl p-5 flex flex-col justify-center space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span id="fc-term-back" class="text-sm font-bold text-[var(--primary)]">Muhtasib</span>
+                    <span id="fc-week-back" class="text-xs text-[var(--muted-foreground)]">Week 8</span>
+                  </div>
+                  <div class="space-y-2 text-xs sm:text-sm">
+                    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                      <span class="font-bold text-[var(--primary)]">Secara Bahasa:</span>
+                      <span id="fc-bahasa" class="text-[var(--foreground)]"></span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                      <span class="font-bold text-[var(--success)]">Secara Istilah:</span>
+                      <span id="fc-istilah" class="text-[var(--foreground)]"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2.5">
+              <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">← Sebelumnya</button>
+              <button onclick="shuffleFlashcards()" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">🔀 Acak</button>
+              <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: TOULMIN CASE LAB ==================== -->
+    <section id="tab-toulmin" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">⚖️ Radar Esai UAS FEB UI · Toulmin Argumentation</span>
+            <h2 class="text-base sm:text-lg font-bold">Toulmin Case Lab: 4 Studi Kasus Paling Potensial Keluar di UAS</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Uji pola pikirmu dulu dengan menulis draf singkat, lalu buka Blueprint <strong>Claim → Grounds → Warrant</strong> lengkap dengan sitasi &amp; regulasi 2025–2026.</p>
+          </div>
+        </div>
+        <div id="toulmin-cases-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: KUIS HOTS ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[var(--border)] pb-3">
+          <div>
+            <span class="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">🎯 Simulasi Ujian · 12 Soal HOTS Lintas Week 8–13</span>
+            <h2 class="text-base sm:text-lg font-bold">Uji Pemahaman Konsep, Data Indonesia 2026 &amp; Jebakan Slide</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-live-score" class="px-3 py-1.5 rounded-xl soft-primary text-[var(--primary)] text-xs font-mono font-bold">Skor: 0 / 12</span>
+            <button onclick="restartQuiz()" class="px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">↻ Ulangi Kuis</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER REFERENCES -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 text-xs text-[var(--muted-foreground)] space-y-1.5">
+      <div class="font-bold text-[var(--foreground)]">📚 Sumber Referensi Utama (APA 7th Edition)</div>
+      <p>
+        Alserhan, B. A. (2011). <em>The principles of Islamic marketing</em>. Gower. ·
+        Kotler, P., Armstrong, G., &amp; Balasubramanian, S. (2024). <em>Principles of marketing</em> (19th ed.). Pearson. ·
+        Sandıkcı, Ö., &amp; Rice, G. (Eds.). (2011). <em>Handbook of Islamic marketing</em> (Ch. 2 &amp; 12). Edward Elgar. ·
+        Humaeriyah et al. (2024), <em>Iqtishaduna</em>. ·
+        Fatwa MUI No. 24/2017 · UU PDP No. 27/2022 &amp; PP 33/2026 · PP Tunas No. 17/2025 · Slide Perkuliahan MPI FEB UI Gasal 2026–2027.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'mpi_uas_hub_rasyid_v1';
+    let state = {
+      activeTab: 'map',
+      activeWeek: 'w8',
+      activeLens: 'all',
+      mastered: {},
+      bestScore: null,
+      glossaryMode: 'list',
+      fcIndex: 0,
+      fcFlipped: false,
+      quizAnswers: {}
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.mastered) state.mastered = parsed.mastered;
+        if (typeof parsed.bestScore === 'number') state.bestScore = parsed.bestScore;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mastered: state.mastered,
+          bestScore: state.bestScore
+        }));
+      } catch (e) {}
+    }
+
+    // ==================== DATA: WEEKS 8-13 ====================
+    const WEEKS = {
+      w8: {
+        id: 'w8',
+        short: 'W8 · Pricing',
+        badge: 'WEEK 8 · PRICING STRATEGIES',
+        title: 'Pricing Strategies & Islamic Pricing Practices',
+        refs: 'Kotler & Armstrong Ch. 10–11 · Alserhan (2011) Ch. 4 · Slide Kel. 2',
+        simple: 'Harga adalah satu-satunya elemen 4P yang langsung menghasilkan uang masuk (revenue). Harga bergerak di dalam "koridor harga" (lantainya biaya, plafonnya nilai pelanggan), dan dalam Islam wajib lahir dari pasar yang jujur, transparan, saling rela (antaradhin), serta melindungi kebutuhan pokok.',
+        helicopter: 'Di fase Value Capture ini, pemasar tidak sekadar menempelkan angka. Harga menentukan profitabilitas, sinyal kualitas, dan aksesibilitas konsumen. Lensa Islam melengkapi koridor biaya-nilai dengan batas moral: pasar bebas dihormati, namun distorsi seperti ihtikar dan ghabn fahisy dilarang keras.',
+        miniSvg: `
+          <svg viewBox="0 0 640 155" class="w-full h-auto">
+            <rect x="20" y="12" width="600" height="36" rx="10" fill="var(--chart-1)" opacity="0.16" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="320" y="34" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">BATAS ATAS (CEILING): Persepsi Nilai Pelanggan (Value-Based)</text>
+            <rect x="60" y="60" width="520" height="36" rx="10" fill="var(--primary)" opacity="0.14" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="320" y="82" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">ZONA HARGA ADIL: Pesaing · Faktor Internal/Eksternal · Filter Syariah (Antaradhin &amp; Muhtasib)</text>
+            <rect x="20" y="108" width="600" height="36" rx="10" fill="var(--chart-3)" opacity="0.16" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="320" y="130" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">BATAS BAWAH (FLOOR): Biaya Perusahaan (Cost-Based: Fixed + Variable)</text>
+          </svg>`,
+        conv: [
+          {
+            h: '1. Definisi & 3 Strategi Utama Penetapan Harga (Ch. 10)',
+            pts: [
+              '<strong>Definisi Sempit vs Luas:</strong> Uang yang dibayarkan vs seluruh pengorbanan pelanggan (uang, waktu, tenaga) untuk memperoleh manfaat.',
+              {
+                title: '3 Pendekatan Utama Penetapan Harga:',
+                ordered: true,
+                sub: [
+                  '<strong>Customer Value-Based Pricing:</strong> <em>Good-Value Pricing</em> (kualitas pas pada harga wajar, mis. Mercedes CLA, EDLP) vs <em>Value-Added Pricing</em> (tambah fitur/layanan agar bisa pasang harga lebih tinggi, mis. Philips LED &amp; Kafe Rp35rb).',
+                  '<strong>Cost-Based Pricing:</strong> <em>Cost-Plus/Markup</em> (Harlan+Holden: biaya Rp41.667 + 20% ≈ Rp50.000) dan <em>Break-Even &amp; Target Profit</em> (BEP = FC ÷ [P − VC]; FC Rp3jt, VC Rp48.333, P Rp58.000 ➔ BEP ≈ 311 cup; Target EBIT Rp2jt ≈ 518 cup).',
+                  '<strong>Competition-Based Pricing:</strong> Bukan menyamai harga pesaing, tetapi menyelaraskan nilai relatif (Janji Jiwa vs Kopi Kenangan: harga mirip Rp18–20rb, beda di bundling Jiwa Toast vs promo e-wallet).'
+                ]
+              },
+              {
+                title: '4 Struktur Pasar (Faktor Eksternal):',
+                ordered: true,
+                sub: [
+                  '<strong>Persaingan Murni:</strong> Barang seragam, penjual sebagai <em>price taker</em> (beras, telur).',
+                  '<strong>Persaingan Monopolistik:</strong> Banyak penjual dengan diferensiasi merek &amp; konten (skincare, kopi kekinian).',
+                  '<strong>Oligopoli:</strong> Sedikit pemain besar saling memantau ketat (Gojek vs Grab, operator seluler).',
+                  '<strong>Monopoli Murni:</strong> Satu penjual dominan/teregulasi pemerintah (PLN).'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Strategi Lanjutan, Penyesuaian & Kebijakan Publik (Ch. 11)',
+            pts: [
+              {
+                title: '2 Strategi Harga Produk Baru:',
+                ordered: true,
+                sub: [
+                  '<strong>Market-Skimming Pricing:</strong> Harga awal tinggi untuk meraup margin lapis demi lapis (Apple iPhone, kopi <em>single origin</em> terbatas).',
+                  '<strong>Market-Penetration Pricing:</strong> Harga awal rendah untuk merebut pangsa pasar &amp; volume cepat (gerobak Jago Coffee, Wavestorm).'
+                ]
+              },
+              {
+                title: '5 Strategi Product Mix Pricing:',
+                ordered: true,
+                sub: [
+                  '<strong>Product Line Pricing:</strong> Jenjang harga dalam satu lini (Small / Regular / Large).',
+                  '<strong>Optional-Product Pricing:</strong> Harga produk tambahan/aksesori (<em>extra shot</em>, <em>oat milk</em>).',
+                  '<strong>Captive-Product Pricing:</strong> Produk utama murah, pelengkap wajib mahal (Keurig K-Cup 77% revenue; risiko pelanggan merasa terjebak).',
+                  '<strong>By-Product Pricing:</strong> Menjual produk sampingan agar harga produk inti lebih kompetitif (ampas kopi jadi scrub/pupuk).',
+                  '<strong>Product Bundle Pricing:</strong> Paket gabungan lebih hemat daripada beli satuan (kopi + croissant, Microsoft 365).'
+                ]
+              },
+              {
+                title: '7 Price Adjustment Strategies:',
+                ordered: true,
+                sub: [
+                  '<strong>Discount &amp; Allowance:</strong> Cash (2/10, net 30), quantity, functional/trade, seasonal, trade-in.',
+                  '<strong>Segmented Pricing:</strong> Beda harga tanpa beda biaya (mahasiswa, lokasi bandara, waktu; risiko <em>pink tax</em> 7% NYC DCA).',
+                  '<strong>Psychological Pricing:</strong> Akhiran 9, <em>reference price</em>, harga sebagai sinyal kualitas (Williams-Sonoma $429).',
+                  '<strong>Promotional Pricing:</strong> Diskon sementara/flash sale (risiko pelanggan jadi <em>deal-prone</em>).',
+                  '<strong>Geographical Pricing:</strong> FOB-origin, uniform-delivered, zone, basing-point, freight-absorption.',
+                  '<strong>Dynamic &amp; Online Pricing:</strong> Harga berubah <em>real-time</em> (Amazon ±80jt perubahan/hari, Uber surge pricing).',
+                  '<strong>International Pricing:</strong> Disesuaikan daya beli, tarif, kurs (Big Mac $4,20 AS vs $7,85 Norwegia).'
+                ]
+              },
+              {
+                title: '3 Fokus Kebijakan Publik (Public Policy & Pricing):',
+                ordered: true,
+                sub: [
+                  '<strong>Deceptive Pricing:</strong> Larangan harga coret palsu (kasus outlet Michael Kors) &amp; <em>scanner fraud</em>.',
+                  '<strong>Within-Channel:</strong> Larangan <em>price-fixing</em> / kartel (Apple didenda US$450jt) &amp; <em>predatory pricing</em>.',
+                  '<strong>Across-Channel:</strong> Larangan <em>retail price maintenance</em> &amp; diskriminasi harga tanpa beda biaya.'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '4 Pilar Penetapan Harga dalam Pemasaran Islam (Alserhan Ch. 4)',
+            pts: [
+              {
+                title: 'Prinsip Utama Islamic Pricing:',
+                ordered: true,
+                sub: [
+                  '<strong>Peran Pasar &amp; Hak Penjual:</strong> Islam menghormati mekanisme pasar bebas (Nabi SAW menolak menetapkan harga sepihak saat kelangkaan alami). Namun bila terjadi distorsi zalim seperti <strong>ihtikar</strong> (penimbunan), kartel, atau <strong>najasy</strong> (penawaran palsu), negara via <strong>Muhtasib</strong> berhak melakukan intervensi harga (<strong>tas’ir</strong>).',
+                  '<strong>Hak Konsumen atas Kebutuhan Pokok:</strong> Kebutuhan dasar (<em>dharuriyyat</em>: pangan, obat, pendidikan) dilindungi lebih ketat agar tetap terjangkau masyarakat luas.',
+                  '<strong>Harga sebagai Perjanjian (Covenant):</strong> Akad jual beli disaksikan Allah SWT (QS. An-Nisa [4]: 29 <em>antaradhin</em>), sehingga informasi harga wajib jujur, terbuka, bebas <em>gharar</em> dan <em>price gouging</em>.',
+                  '<strong>Tanggung Jawab Bersama (Shared Responsibility):</strong> Penjual dan pembeli saling berempati demi solusi <em>win-win</em>; hindari margin eksesif (<em>ghabn fahisy</em> — sebagian ulama memberi rambu kewajaran ≤30% pada konteks tertentu).'
+                ]
+              }
+            ]
+          }
+        ],
+        connection: 'Strategi Value-Based Pricing (Kotler) berharmoni dengan prinsip antaradhin (Islam) hanya jika persepsi nilai dibangun lewat transparansi dan kualitas nyata—bukan jebakan captive-product atau harga coret palsu. Struktur biaya di Week 8 ini akan langsung menentukan kapasitas investasi Halal Logistics di Week 9.',
+        conclusion: 'Penetapan harga Islami menggabungkan presisi finansial (koridor biaya–nilai &amp; BEP) dengan keadilan moral (covenant, empati, dan perlindungan kebutuhan pokok).'
+      },
+      w9: {
+        id: 'w9',
+        short: 'W9 · Channels & Halal',
+        badge: 'WEEK 9 · PLACE, RETAILING & HALAL LOGISTICS',
+        title: 'Marketing Channels, Retailing, Wholesaling & Islamic Logistics',
+        refs: 'Kotler & Armstrong Ch. 12–13 (Modif FEB UI) · Alserhan (2011) Ch. 6 · Slide Kel. 5',
+        simple: 'Produk halal terbaik bisa rusak status kehalalannya jika terkontaminasi di gudang atau truk pengiriman. Maka perusahaan butuh saluran distribusi dan ritel omni-channel yang efisien sekaligus Halal Supply Chain yang menjamin kemurnian halal dari hulu ke hilir.',
+        helicopter: 'Distribusi (Place) adalah tulang punggung Value Delivery Network. Di pasar modern, batas online-offline melebur lewat Omni-Channel Retailing; sementara di pasar Muslim, pembeda strategis tertinggi kini bergeser dari sekadar "produk akhir halal" menuju "Halal Integrity end-to-end" yang didukung Halal Hubs global.',
+        miniSvg: `
+          <svg viewBox="0 0 680 120" class="w-full h-auto">
+            <g font-size="12" text-anchor="middle">
+              <rect x="10" y="25" width="116" height="62" rx="10" fill="var(--chart-2)" opacity="0.16" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="68" y="52" fill="var(--foreground)" font-weight="700">1. Procurement</text>
+              <text x="68" y="70" fill="var(--muted-foreground)">Bahan Baku Halal</text>
+
+              <line x1="126" y1="56" x2="146" y2="56" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="148" y="25" width="116" height="62" rx="10" fill="var(--chart-2)" opacity="0.16" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="206" y="52" fill="var(--foreground)" font-weight="700">2. Manufacture</text>
+              <text x="206" y="70" fill="var(--muted-foreground)">Bebas Campur Haram</text>
+
+              <line x1="264" y1="56" x2="284" y2="56" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="286" y="25" width="116" height="62" rx="10" fill="var(--chart-2)" opacity="0.16" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="344" y="52" fill="var(--foreground)" font-weight="700">3. Storage</text>
+              <text x="344" y="70" fill="var(--muted-foreground)">Segregasi Gudang</text>
+
+              <line x1="402" y1="56" x2="422" y2="56" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="424" y="25" width="116" height="62" rx="10" fill="var(--chart-2)" opacity="0.16" stroke="var(--chart-2)" stroke-width="1.8"/>
+              <text x="482" y="52" fill="var(--foreground)" font-weight="700">4. Transport</text>
+              <text x="482" y="70" fill="var(--muted-foreground)">Armada Dedicated</text>
+
+              <line x1="540" y1="56" x2="560" y2="56" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="562" y="25" width="108" height="62" rx="10" fill="var(--primary)" opacity="0.2" stroke="var(--primary)" stroke-width="2"/>
+              <text x="616" y="52" fill="var(--foreground)" font-weight="700">5. Distribution</text>
+              <text x="616" y="70" fill="var(--muted-foreground)">Utuh ke Konsumen</text>
+
+              <text x="340" y="108" fill="var(--primary)" font-weight="700">Didukung 4 Organisasi Kunci: Transportasi · Gudang Halal · Packaging · Lab Uji + Perbankan &amp; Takaful Syariah</text>
+            </g>
+          </svg>`,
+        conv: [
+          {
+            h: '1. Saluran Distribusi, Sistem VMS/HMS & Logistik (Ch. 12)',
+            pts: [
+              '<strong>Value Delivery Network:</strong> Mitra hulu (<em>upstream</em>) &amp; hilir (<em>downstream</em>); bergeser dari <em>Supply Chain</em> (make-and-sell) ke <em>Demand Chain</em> (sense-and-respond). Perantara memangkas kontak (3×3=9 turun jadi 6 lewat 1 distributor).',
+              {
+                title: '4 Sistem Organisasi Saluran & Disintermediation:',
+                ordered: true,
+                sub: [
+                  '<strong>Conventional Channel:</strong> Tiap anggota independen mengejar laba sendiri (rawan konflik vertikal/horizontal).',
+                  '<strong>Vertical Marketing System (VMS):</strong> Terpadu — terdiri dari <em>Corporate VMS</em> (kepemilikan tunggal), <em>Contractual VMS</em> (franchise, mis. Sport Clips/Indomaret), dan <em>Administered VMS</em> (kekuatan dominan).',
+                  '<strong>Horizontal Marketing System (HMS):</strong> Kolaborasi dua perusahaan selevel (Target &amp; CVS Health).',
+                  '<strong>Multichannel &amp; Disintermediation:</strong> Memakai ≥2 saluran; waspadai pemangkasan perantara (Toys "R" Us digusur Amazon/Walmart).'
+                ]
+              },
+              {
+                title: '3 Intensitas Distribusi & 4 Fungsi Logistik:',
+                ordered: false,
+                sub: [
+                  '<strong>Intensitas:</strong> <em>Intensive</em> (sebanyak mungkin), <em>Selective</em> (beberapa terpilih), <em>Exclusive</em> (hak tunggal barang mewah).',
+                  '<strong>4 Fungsi Logistik:</strong> Transportasi, Pergudangan (<em>Warehousing</em>), Manajemen Persediaan (<em>Inventory</em>), dan Informasi Logistik.'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Retailing Omni-Channel & Wholesaling Indonesia (Ch. 13 Modif FEB UI)',
+            pts: [
+              '<strong>Omni-Channel Retailing:</strong> Pengalaman mulus in-store + online + mobile dalam 1 ID (Alfamart × Alfagift, MAPCLUB, Sociolla × SOCO). Perilaku <em>showrooming</em> &amp; <em>webrooming</em> menjadi normal.',
+              {
+                title: '5 Basis Klasifikasi Ritel:',
+                ordered: true,
+                sub: [
+                  '<strong>Tingkat Layanan:</strong> Self-service (Indomaret), Limited-service (ACE, Gramedia), Full-service (SOGO, butik).',
+                  '<strong>Lini Produk:</strong> Specialty, Dept Store, Supermarket, Convenience, Hypermarket, Category Killer (IKEA, Mr. DIY), dan Service Retailer (<strong>BSI</strong>, Cinema XXI).',
+                  '<strong>Harga Relatif:</strong> Discount store (Miniso) vs Off-price (Factory Outlet Jl. Riau, Warehouse Club Indogrosir/Lotte Grosir).',
+                  '<strong>Bentuk Organisasi:</strong> Corporate chain (MAP), Voluntary chain (OMI), <strong>Retailer Cooperative (212 Mart, Sakinah Mart)</strong>, Franchise.',
+                  '<strong>Non-Store Retailing:</strong> Direct mail, catalog, telemarketing, DRTV, Online &amp; mobile (Shopee, TikTok Shop Live).'
+                ]
+              },
+              {
+                title: '6 Tren Utama Ritel & 3 Tipe Wholesaling:',
+                ordered: false,
+                sub: [
+                  '<strong>Tren Ritel:</strong> Pengeluaran ketat (<em>deep-discount trap</em>; EDLP vs High-Low), format baru (<em>quick-commerce</em> Astro), megaretailers (Indomaret &gt;22rb, Alfamart &gt;19rb), teknologi (QRIS/AR), <em>green retailing</em>, ekspansi global (Kopi Kenangan, Eiger).',
+                  '<strong>3 Tipe Wholesaler (9 Fungsi Grosir):</strong> (1) <em>Merchant Wholesalers</em> (~50%, Enseval/Indogrosir), (2) <em>Brokers &amp; Agents</em> (komisi), (3) <em>Manufacturers’ Branches</em> (Indomarco Adi Prima). Digital B2B warung: GudangAda, Mitra Tokopedia.'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '1. Islamic Logistics & Halal Integrity (Alserhan Ch. 6)',
+            pts: [
+              '<strong>Formula Inti:</strong> <code>Islamic Logistics = Efficiency + Halal Integrity + Ethics + Customer Value</code>.',
+              {
+                title: '2 Syarat Mutlak Halal Logistics:',
+                ordered: true,
+                sub: [
+                  '<strong>Mencegah Kontaminasi Aktual:</strong> Armada, gudang, <em>cold room</em>, kontainer, peralatan, dan pekerja khusus halal (jika pekerja terpisah tak memungkinkan, wajib seragam khusus &amp; pembatasan zona gerak ketat).',
+                  '<strong>Meyakinkan Konsumen:</strong> Lab pengujian cepat bahan tersembunyi, catatan <em>full traceability</em>, serta dukungan perbankan syariah &amp; asuransi syariah (<strong>Takaful</strong>).'
+                ]
+              },
+              '<strong>Pergeseran Keunggulan Kompetitif:</strong> Dari sekadar cek produk akhir ➔ seluruh rantai pasok wajib halal &amp; dapat dibuktikan (menjawab keraguan generasi Muslim muda kritis).'
+            ]
+          },
+          {
+            h: '2. Islamic Ports, Halal Hubs & Lensa Ritel Syariah',
+            pts: [
+              {
+                title: 'Peta Halal Hubs Global (Koreksi Slide 27!):',
+                ordered: true,
+                sub: [
+                  '<strong>Negara Non-Muslim Berpengaruh Kuat:</strong> Brasil, Selandia Baru, dan Belanda (<strong>Port of Rotterdam</strong> diakui halal sejak 2009 — pelabuhan halal pertama Eropa).',
+                  '<strong>Negara/Hub Mayoritas Muslim yang Memperkuat Posisi:</strong> <strong>Malaysia</strong> (Port of Penang / PIHH membidik zona IMT-GT), <strong>Dubai</strong> (penghubung Timur–Barat), dan <strong>Turki</strong> (kedekatan dengan Eropa).'
+                ]
+              },
+              '<strong>Lensa Ritel Syariah (Slide Dosen Ch. 13):</strong> Strategi EDLP lebih selaras prinsip keadilan &amp; anti-<em>gharar</em> dibanding diskon manipulatif; Koperasi Syariah (212 Mart, Sakinah Mart) mewujudkan semangat <em>ta’awun</em>.'
+            ]
+          }
+        ],
+        connection: 'Investasi Halal Supply Chain dan lab uji di Week 9 memang menaikkan biaya logistik (Week 8), tetapi menghasilkan Halal Integrity yang menjadi bukti faktual bagi janji promosi (Week 10) serta modal utama menembus pasar ekspor dunia lewat Halal Hubs (Week 12).',
+        conclusion: 'Place dalam Pemasaran Islam bukan sekadar cepat dan murah, tetapi menjaga kesucian halal-thayyib tanpa celah dari pabrik hingga konsumen akhir.'
+      },
+      w10: {
+        id: 'w10',
+        short: 'W10 · IMC & Promosi',
+        badge: 'WEEK 10 · INTEGRATED MARKETING COMMUNICATIONS',
+        title: 'IMC, Advertising, PR, Personal Selling & Islamic Promotion',
+        refs: 'Kotler & Armstrong Ch. 14–16 (Modif FEB UI) · Alserhan (2011) Ch. 5 · Slide Kel. 8',
+        simple: 'IMC menyatukan seluruh saluran promosi agar konsumen mendengar satu suara merek yang jelas. Dalam Islam, setiap promosi adalah JANJI yang dimintai pertanggungjawaban ganda di dunia dan akhirat (Extended Accountability)—harus jujur, sopan, tanpa objektifikasi manusia, dan tidak menjatuhkan pesaing.',
+        helicopter: 'Komunikasi pemasaran modern memadukan iklan berbayar (Ch. 15), kredibilitas PR (Ch. 15), relasi personal selling, dan dorongan cepat sales promotion (Ch. 16). Alserhan (Ch. 5) mengangkat promosi dari sekadar persuasi komersial menjadi amanah dakwah nilai kebaikan (Holy Marketers) yang terikat etika janji.',
+        miniSvg: `
+          <svg viewBox="0 0 680 130" class="w-full h-auto">
+            <g font-size="12" text-anchor="middle">
+              <rect x="14" y="16" width="190" height="96" rx="12" fill="var(--chart-3)" opacity="0.16" stroke="var(--chart-3)" stroke-width="1.8"/>
+              <text x="109" y="42" fill="var(--foreground)" font-weight="700">5 Alat Promotion Mix</text>
+              <text x="109" y="62" fill="var(--muted-foreground)">Advertising · PR</text>
+              <text x="109" y="80" fill="var(--muted-foreground)">Personal Selling · Sales Promo</text>
+              <text x="109" y="98" fill="var(--muted-foreground)">Direct &amp; Digital</text>
+
+              <line x1="204" y1="64" x2="236" y2="64" stroke="var(--primary)" stroke-width="2.2"/>
+              <rect x="238" y="16" width="204" height="96" rx="12" fill="var(--primary)" opacity="0.16" stroke="var(--primary)" stroke-width="2"/>
+              <text x="340" y="42" fill="var(--foreground)" font-weight="700">Filter Syariah Alserhan</text>
+              <text x="340" y="62" fill="var(--foreground)">Promosi = Janji (Arqoob)</text>
+              <text x="340" y="80" fill="var(--muted-foreground)">No Objektifikasi · No Maysir</text>
+              <text x="340" y="98" fill="var(--muted-foreground)">No Fitnah Pesaing · Shiddiq</text>
+
+              <line x1="442" y1="64" x2="474" y2="64" stroke="var(--primary)" stroke-width="2.2"/>
+              <rect x="476" y="16" width="190" height="96" rx="12" fill="var(--success)" opacity="0.16" stroke="var(--success)" stroke-width="1.8"/>
+              <text x="571" y="42" fill="var(--foreground)" font-weight="700">Extended Accountability</text>
+              <text x="571" y="62" fill="var(--muted-foreground)">Stakeholders + Allah SWT</text>
+              <text x="571" y="80" fill="var(--muted-foreground)">Muraqabah &amp; Maqashid</text>
+              <text x="571" y="98" fill="var(--muted-foreground)">WOM sebagai Nasihah</text>
+            </g>
+          </svg>`,
+        conv: [
+          {
+            h: '1. IMC, Proses Komunikasi, Anggaran & Push-Pull (Ch. 14)',
+            pts: [
+              {
+                title: '5 Alat Promotion Mix (Koreksi Tertukar Slide 4!):',
+                ordered: true,
+                sub: [
+                  '<strong>Advertising (Periklanan):</strong> Presentasi berbayar &amp; non-personal oleh sponsor jelas.',
+                  '<strong>Sales Promotion (Promosi Penjualan):</strong> Insentif jangka pendek (kupon, diskon, kontes, sampel) untuk beli sekarang.',
+                  '<strong>Personal Selling (Penjualan Personal):</strong> Interaksi interpersonal langsung pembangun keyakinan &amp; relasi.',
+                  '<strong>Public Relations (PR):</strong> Publisitas kredibel (<em>earned media</em>), citra korporat, &amp; manajemen krisis.',
+                  '<strong>Direct &amp; Digital Marketing:</strong> Interaksi langsung yang segera, terpersonalisasi, dan interaktif.'
+                ]
+              },
+              '<strong>Proses &amp; Langkah Efektif:</strong> 9 elemen komunikasi (Sender→Encoding→Message/Media [Noise]→Decoding→Receiver→Response→Feedback); 6 tahap <em>Buyer-Readiness</em> &amp; kerangka <strong>AIDA</strong> (daya tarik rasional, emosional, moral).',
+              {
+                title: '4 Metode Anggaran Promosi:',
+                ordered: true,
+                sub: [
+                  '<strong>Affordable:</strong> Berdasarkan sisa dana (umum di UMKM).',
+                  '<strong>Percentage-of-Sales:</strong> % tetap dari penjualan.',
+                  '<strong>Competitive-Parity:</strong> Menyamai anggaran pesaing.',
+                  '<strong>Objective-and-Task:</strong> Paling logis (tujuan → tugas → hitung biaya).'
+                ]
+              },
+              '<strong>Push vs Pull Strategy:</strong> <em>Push</em> mendorong produk lewat insentif ke distributor/toko; <em>Pull</em> beriklan langsung ke konsumen agar mereka meminta produk di toko.'
+            ]
+          },
+          {
+            h: '2. Advertising, PR, Personal Selling & Sales Promo Indonesia (Ch. 15–16)',
+            pts: [
+              {
+                title: 'Advertising & PR (Ch. 15 Modif FEB UI):',
+                ordered: false,
+                sub: [
+                  '<strong>Data &amp; 3 Tujuan Iklan:</strong> Belanja kotor RI Rp259T (2021), Top 3 H1 2025: Unilever, Wings, Mayora. Tujuan: <em>Informative</em> (QRIS BI), <em>Persuasive</em> (Le Minerale), <em>Reminder</em> (Teh Botol Sosro).',
+                  '<strong>Etika &amp; Kreativitas:</strong> <strong>EPI 2020</strong> larang merendahkan pesaing (kasus XL vs Kartu As Sule); Big Idea Teh Pucuk (TBI 4,1%→24,8%); <em>Madison &amp; Vine</em> (myBCA di <em>Agak Laen</em>); timing <em>Continuity vs Pulsing</em>.',
+                  '<strong>PR &amp; Krisis:</strong> 6 fungsi &amp; 8 alat PR. Kasus: <strong>Sido Muncul Mudik Gratis</strong> (360.400 pemudik), <strong>Pepsodent BKGN</strong> (500rb+), dan <strong>Krisis AQUA 2025</strong> (klaim iklan menciptakan eksposur PR).'
+                ]
+              },
+              {
+                title: 'Personal Selling & Sales Promotion (Ch. 16 Modif FEB UI):',
+                ordered: false,
+                sub: [
+                  '<strong>6 Langkah Sales Force &amp; 7 Langkah Penjualan:</strong> Struktur teritorial (Unilever), produk (Astra), customer (Telkom AM); pay mix 60/40; SFA (PRUForce/ASM/SAM); proses <em>Prospecting → Follow-up</em> (Auto2000 SPK &amp; <em>Hansa Renkei</em>). <em>Live commerce</em> = personal selling massal (80% pembeli Harbolnas 2025).',
+                  '<strong>4 Target Sales Promo:</strong> Consumer (Shopee 11.11, Gebyar BCA, Telkomsel Poin, Pocari Run), Trade, Business (GIIAS 2025: 38rb+ SPK), Sales Force. <strong>Harbolnas 2025: Rp36,4T (+17% YoY)</strong> — ingat: <strong>GMV ≠ Profit</strong>.'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '1. Holy Marketers, Prinsip Komunikasi & Promosi sebagai Janji (Alserhan Ch. 5)',
+            pts: [
+              '<strong>Holy Marketers:</strong> Berdakwah lewat keteladanan (QS. Ali Imran [3]: 104) lalu bertransformasi menjadi pedagang global membawa 6 nilai: kejujuran, kebaikan, menepati janji, menghargai perbedaan, kesabaran, kepedulian.',
+              {
+                title: '4 Prinsip Komunikasi Promosi Islam:',
+                ordered: true,
+                sub: [
+                  '<strong>The Power of the Word:</strong> Kata-kata jujur, jelas &amp; bermanfaat (QS. Al-Ahzab [33]: 70–71).',
+                  '<strong>Wisdom and Kindness:</strong> Hikmah &amp; lemah lembut (QS. An-Nahl [16]: 125; Ali Imran [3]: 159).',
+                  '<strong>Respect for Differences:</strong> Menghargai perbedaan keyakinan &amp; mencari titik temu.',
+                  '<strong>Gradualism (Tadarruj):</strong> Penyampaian pesan bertahap agar mudah diterima.'
+                ]
+              },
+              {
+                title: '5 Syarat Penawaran Syariah (Promotions as Promises — Kisah Arqoob):',
+                ordered: true,
+                sub: [
+                  'Barang/jasa itu sendiri harus <strong>halal</strong>.',
+                  'Disalurkan lewat <strong>rantai pasok halal</strong>.',
+                  '<strong>Tujuan pembeli</strong> diketahui tidak untuk hal terlarang.',
+                  '<strong>Cara beriklan</strong> sesuai etika Syariah (tanpa <em>fine print</em> jebakan).',
+                  '<strong>Transparansi penuh</strong> (ungkap cacat produk; jika ada yang disembunyikan, tidak layak berdagang).'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Extended Accountability, Don’ts & Filter Syariah 5+2 Alat Promosi',
+            pts: [
+              {
+                title: '5 Pilar Extended Accountability:',
+                ordered: true,
+                sub: [
+                  '<strong>Akuntabilitas Ganda:</strong> Pertanggungjawaban ke <em>stakeholders</em> dunia &amp; vertikal ke Allah SWT.',
+                  '<strong>Muraqabah:</strong> Kesadaran diawasi Allah (anti manipulasi data riset/KPI).',
+                  '<strong>Keselarasan Maqashid Syariah:</strong> Menjaga agama, jiwa, akal, keturunan, harta.',
+                  '<strong>Pemasaran sebagai Ibadah &amp; Da’wah:</strong> Mengajak gaya hidup sehat &amp; halal.',
+                  '<strong>Akuntabilitas terhadap Ummah:</strong> Bertanggung jawab bila iklan memicu <em>israf/tabdzir</em>.'
+                ]
+              },
+              {
+                title: '4 Larangan Utama (Don’ts) dalam Kampanye:',
+                ordered: true,
+                sub: [
+                  '<strong>Gharar:</strong> <em>Bait-and-switch</em> &amp; klaim khasiat palsu.',
+                  '<strong>Maysir:</strong> Undian berbayar/gamifikasi mengandung judi.',
+                  '<strong>Objektifikasi Manusia:</strong> Mengeksploitasi tubuh wanita/pria sebagai pemikat visual.',
+                  '<strong>Menyerang Pesaing Tidak Etis:</strong> Fitnah &amp; menjatuhkan kehormatan kompetitor.'
+                ]
+              },
+              {
+                title: 'Filter Syariah pada Alat Promosi (Koreksi Slide 26!):',
+                ordered: false,
+                sub: [
+                  '<strong>Advertising:</strong> Rasional, sopan, musik tenang, tanpa objektifikasi.',
+                  '<strong>Sales Promotion:</strong> Diskon asli (tanpa markup dulu), bebas judi, diadakan sesudah salat.',
+                  '<strong>Personal Selling:</strong> Penasihat tulus, dilarang <em>hard-selling</em> manipulatif.',
+                  '<strong>PR &amp; Direct/Digital:</strong> Aksi nyata tulus (CSR/Zakat); berbasis izin (<em>opt-in</em>) &amp; jaga data.',
+                  '<strong>2 Tambahan Khas Alserhan:</strong> <strong>WOM sebagai Nasihah</strong> (rekomendasi tulus) &amp; <strong>Sponsorship Selektif</strong> (anti-entitas ribawi/miras).'
+                ]
+              }
+            ]
+          }
+        ],
+        connection: 'Kasus krisis AQUA 2025 dan perang iklan XL vs Kartu As membuktikan bahwa pelanggaran kejujuran iklan (Ch. 15) langsung meledak menjadi krisis PR. Prinsip Promotions as Promises dan Muraqabah (Alserhan Ch. 5) adalah perisai reputasi paling efektif sebelum melangkah ke era digital &amp; affiliate creator (Week 11).',
+        conclusion: 'Dalam Islam, komunikasi pemasaran bukan seni memanipulasi emosi konsumen, melainkan seni menyampaikan kebenaran produk dengan hikmah dan tanggung jawab dunia-akhirat.'
+      },
+      w11: {
+        id: 'w11',
+        short: 'W11 · Digital 2026',
+        badge: 'WEEK 11 · DIGITAL MARKETING IN ISLAMIC MARKETING',
+        title: 'Digital Marketing, Tren Indonesia 2026 & Etika Muamalah',
+        refs: 'Sachdev Ch. 1 · Kotler Ch. 17 (Updated Nov 2026) · Humaeriyah et al. (2024) · Fatwa MUI 24/2017 · Slide Kel. 3',
+        simple: 'Pemasaran digital di Indonesia 2026 telah menyatukan konten, komunitas, dan belanja dalam satu layar (Shoppertainment &amp; AI). Dalam Islam, kanal digital hukumnya mubah selama bersih dari dzalim, gharar, riba, maisir, menjaga data sebagai amanah (UU PDP), dan menganggap AI Agent sebagai akad Wakalah.',
+        helicopter: 'Ekonomi digital Indonesia menembus US$119 miliar (2026). Tantangan kini bukan lagi ukuran pasar, melainkan atensi, kepercayaan, risiko platform, dan tata kelola AI. Kerangka Muamalah Islam (Shiddiq, Amanah, Tabayyun, anti-Tadlis) ternyata selaras erat dengan regulasi baru RI (UU PDP PP 33/2026 &amp; PP Tunas 17/2025).',
+        miniSvg: `
+          <svg viewBox="0 0 680 128" class="w-full h-auto">
+            <g font-size="12" text-anchor="middle">
+              <rect x="12" y="14" width="150" height="44" rx="10" fill="var(--chart-4)" opacity="0.18" stroke="var(--chart-4)" stroke-width="1.6"/>
+              <text x="87" y="40" fill="var(--foreground)" font-weight="700">1. Awareness</text>
+              <line x1="162" y1="36" x2="178" y2="36" stroke="var(--muted-foreground)" stroke-width="2"/>
+
+              <rect x="180" y="14" width="150" height="44" rx="10" fill="var(--chart-4)" opacity="0.18" stroke="var(--chart-4)" stroke-width="1.6"/>
+              <text x="255" y="40" fill="var(--foreground)" font-weight="700">2. Consideration</text>
+              <line x1="330" y1="36" x2="346" y2="36" stroke="var(--muted-foreground)" stroke-width="2"/>
+
+              <rect x="348" y="14" width="150" height="44" rx="10" fill="var(--chart-4)" opacity="0.18" stroke="var(--chart-4)" stroke-width="1.6"/>
+              <text x="423" y="40" fill="var(--foreground)" font-weight="700">3. Conversion</text>
+              <line x1="498" y1="36" x2="514" y2="36" stroke="var(--muted-foreground)" stroke-width="2"/>
+
+              <rect x="516" y="14" width="152" height="44" rx="10" fill="var(--primary)" opacity="0.2" stroke="var(--primary)" stroke-width="2"/>
+              <text x="592" y="40" fill="var(--foreground)" font-weight="700">4. Retention (CLV)</text>
+
+              <rect x="12" y="72" width="656" height="42" rx="10" fill="var(--success)" opacity="0.14" stroke="var(--success)" stroke-width="1.6"/>
+              <text x="340" y="97" fill="var(--foreground)" font-weight="700">Payung Etika &amp; Regulasi: Shiddiq · Amanah (UU PDP) · Tabayyun (MUI 24/2017) · No Tadlis/Gharar/Riba/Maisir · Wakalah AI</text>
+            </g>
+          </svg>`,
+        conv: [
+          {
+            h: '1. Fondasi, Evolusi Web & Kerangka Sachdev (Ch. 1)',
+            pts: [
+              {
+                title: 'Evolusi Web & Digital Marketing:',
+                ordered: true,
+                sub: [
+                  '<strong>Akhir 1970-an:</strong> Email marketing pertama.',
+                  '<strong>Web 1.0 (1990-an):</strong> <em>Read-only</em>, situs statis &amp; banner.',
+                  '<strong>Web 2.0 (2000–2009):</strong> <em>Read-write</em>, UGC, media sosial, blog, mobile.',
+                  '<strong>Web 3.0 (2010–2019):</strong> <em>Semantic web</em>, <em>linked data</em>, <em>behavioral ads</em>.',
+                  '<strong>Web 4.0 (Era Kini):</strong> <em>Symbiotic web</em>, interaksi cerdas &amp; <em>smart environments</em>.',
+                  '<strong>Web 5.0 (Masa Depan):</strong> <em>Sensory &amp; emotive web</em>.'
+                ]
+              },
+              {
+                title: '6 Jenis Kanal & Bauran 4P + 7A Digital:',
+                ordered: false,
+                sub: [
+                  '<strong>Kanal:</strong> Email, Website + Chatbot, <strong>SEO</strong> (organik) vs <strong>SEM</strong> (berbayar) di SERP, Social Media vs Community Marketing, Mobile/LBA, Smart Environment (AR Sephora, VR/XR, IoT→IoE).',
+                  '<strong>7A Digital:</strong> <em>Add, Allure, Advance, Adapt/Adjust, Associate, Abide, Analyze</em>.',
+                  '<strong>Koreksi Slide 10 (CRM vs CEM):</strong> <strong>CRM</strong> = kelola data &amp; relasi untuk CLV; <strong>CEM</strong> = kelola pengalaman menyeluruh tiap titik sentuh.'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Lanskap Indonesia 2026, AI & Regulasi Baru (Kotler Ch. 17 Updated Nov 2026)',
+            pts: [
+              {
+                title: 'Data Kunci Pasar Digital Indonesia 2026:',
+                ordered: false,
+                sub: [
+                  '<strong>229,4 juta</strong> pengguna internet (80,66% populasi — APJII 2025) &amp; <strong>180 juta</strong> identitas medsos.',
+                  '<strong>US$119 miliar</strong> GMV ekonomi digital 2026 (+16% YoY; e-commerce US$85M).',
+                  '<strong>162 juta</strong> pengguna AI bulanan (105jt GenAI) &amp; <strong>67 juta</strong> pengguna QRIS (44,9jt merchant, 96,68% UMKM).'
+                ]
+              },
+              {
+                title: '5 Pergeseran Besar 2025–2026:',
+                ordered: true,
+                sub: [
+                  '<strong>SEO → GEO:</strong> AI Overviews (Sep 2024) &amp; AI Shopping Gemini (Mar 2026) menuntut data produk terstruktur.',
+                  '<strong>Shoppertainment:</strong> Video-commerce +90% YoY (2,6M transaksi; Ramadan Ekstra Seru &gt;5×).',
+                  '<strong>Chat &amp; AI Assistants:</strong> Telkomsel Veronika (93% pertanyaan) &amp; tiket.com CRATER (75rb+/bln).',
+                  '<strong>Platform Risk:</strong> TikTok LIVE mati 4 hari (30 Agu 2025, &gt;100jt audiens) ➔ wajib diversifikasi &amp; bangun <em>owned media</em>.',
+                  '<strong>Agentic Commerce:</strong> 4 dari 5 user AI RI terbuka delegasi transaksi ke AI Agent.'
+                ]
+              },
+              {
+                title: '4 Regulasi & Isu Kebijakan Publik RI (2025–2026):',
+                ordered: true,
+                sub: [
+                  '<strong>UU PDP (UU 27/2022) &amp; PP 33/2026:</strong> Wajib <em>consent</em> jelas; denda hingga <strong>2% omzet tahunan</strong>.',
+                  '<strong>PP Tunas (PP 17/2025):</strong> Berlaku 28 Mar 2026 — larangan akun baru anak &lt;16 thn di platform risiko tinggi.',
+                  '<strong>KPPU (Antitrust):</strong> Denda Google Rp202,5M (Jan 2025) &amp; izin bersyarat akuisisi TikTok–Tokopedia.',
+                  '<strong>Deepfake &amp; Overclaim:</strong> Kasus penipuan deepfake pejabat (Jan 2025) &amp; ekspos BPOM/Doktif (Agu 2025).'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '1. Lima Prinsip Muamalah Digital (Humaeriyah et al., 2024)',
+            pts: [
+              {
+                title: '5 Prinsip Dasar Muamalah di Ruang Digital:',
+                ordered: true,
+                sub: [
+                  '<strong>Larangan Dzalim:</strong> Tidak merugikan konsumen/pesaing (no <em>spam</em>, no <em>dark patterns</em>).',
+                  '<strong>Larangan Gharar:</strong> Foto, deskripsi bahan/ukuran, harga, dan estimasi kirim wajib jelas.',
+                  '<strong>Larangan Riba:</strong> Skema pembayaran/cicilan (PayLater/kredit) bebas bunga ribawi.',
+                  '<strong>Larangan Maisir:</strong> Bebas undian berbayar atau gamifikasi berkedok judi.',
+                  '<strong>Maslahah:</strong> Menghadirkan manfaat nyata dan menjaga harta (<em>hifz al-mal</em>).'
+                ]
+              },
+              {
+                title: 'Aplikasi pada 5 Strategi Digital:',
+                ordered: true,
+                sub: [
+                  '<strong>New Customer Proposition:</strong> Produk &amp; harga transparan (cegah gharar).',
+                  '<strong>Customer Acquisition:</strong> Promosi jujur (cegah dzalim).',
+                  '<strong>Customer Experience:</strong> Admin cepat tanggap &amp; bertanggung jawab.',
+                  '<strong>Customer Development:</strong> Hubungan jangka panjang saling menguntungkan.',
+                  '<strong>Management Strategy:</strong> Perencanaan &amp; evaluasi demi <em>maslahah</em>.'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Etika Praktis, Fatwa MUI 24/2017 & AI sebagai Wakalah',
+            pts: [
+              {
+                title: '5 Nilai Praktis Etika Digital Islam (Slide Dosen Ch. 17):',
+                ordered: true,
+                sub: [
+                  '<strong>Shiddiq (Jujur):</strong> Buktikan klaim, buka status <em>endorsement</em> berbayar, no <em>fake reviews</em>.',
+                  '<strong>Amanah (Dapat Dipercaya):</strong> Data pribadi konsumen adalah titipan suci (selaras penuh UU PDP).',
+                  '<strong>Tabayyun (Verifikasi):</strong> Cek sebelum unggah (QS. 49:6); <strong>Fatwa MUI 24/2017</strong> haramkan hoaks, fitnah, <em>ghibah</em>, <em>namimah</em>, &amp; <em>buzzer</em>.',
+                  '<strong>No Tadlis &amp; Gharar:</strong> Tanpa <em>hidden fees</em> &amp; <em>fake countdown timer</em> (QS. Al-Mutaffifin [83]: 1–3).',
+                  '<strong>’Adl, Maslahah &amp; Wakalah AI:</strong> Lindungi anak (selaras PP Tunas), cegah <em>israf</em>, dan pahami AI Agent melalui akad <strong>Wakalah</strong>.'
+                ]
+              }
+            ]
+          }
+        ],
+        connection: 'Kepatuhan pada Amanah Data (Islam) otomatis memproteksi perusahaan dari denda 2% UU PDP (PP 33/2026), sementara prinsip Tabayyun &amp; Anti-Tadlis mencegah krisis overclaim ala Doktif/BPOM dan menjaga kredibilitas saat merek berekspansi lintas negara (Week 12).',
+        conclusion: 'Digitalisasi dan AI hanyalah alat percepatan; tanpa fondasi Shiddiq, Amanah, Tabayyun, dan diversifikasi kanal, kecepatan digital justru mempercepat krisis kepercayaan.'
+      },
+      w12: {
+        id: 'w12',
+        short: 'W12 · Global',
+        badge: 'WEEK 12 · THE GLOBAL MARKETPLACE',
+        title: 'Global Marketplace & International Islamic Marketing Strategy',
+        refs: 'Kotler & Armstrong Ch. 19 · Sandıkcı & Rice (2011) Handbook of Islamic Marketing Ch. 12',
+        simple: 'Menembus pasar luar negeri tidak bisa sekadar menyalin strategi lokal karena beda aturan dagang, ekonomi, dan budaya. Kuncinya memilih cara masuk pasar yang tepat dan menyeimbangkan "Standardisasi Syariah" dengan "Adaptasi Budaya Lokal" (Glocalization).',
+        helicopter: 'Di era pasar global, perusahaan menghadapi hambatan tarif/nontarif sekaligus peluang skala ekonomi. Bagi pemasaran Islam, kunci kemenangan global adalah menyadari bahwa ~2 miliar Muslim dunia TIDAK monolitik—nilai inti Syariah bersifat universal, tetapi rasa, bahasa, gaya modesty, dan standar sertifikasi halal sangat beragam.',
+        miniSvg: `
+          <svg viewBox="0 0 680 124" class="w-full h-auto">
+            <g font-size="12" text-anchor="middle">
+              <rect x="18" y="20" width="180" height="68" rx="12" fill="var(--chart-5)" opacity="0.14" stroke="var(--chart-5)" stroke-width="1.8"/>
+              <text x="108" y="47" fill="var(--foreground)" font-weight="700">1. Exporting</text>
+              <text x="108" y="68" fill="var(--muted-foreground)">Risiko &amp; Kontrol Terendah</text>
+
+              <line x1="198" y1="54" x2="246" y2="54" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="248" y="20" width="184" height="68" rx="12" fill="var(--chart-5)" opacity="0.22" stroke="var(--chart-5)" stroke-width="1.8"/>
+              <text x="340" y="47" fill="var(--foreground)" font-weight="700">2. Joint Venturing</text>
+              <text x="340" y="68" fill="var(--muted-foreground)">Licensing · Contract · Joint Own</text>
+
+              <line x1="432" y1="54" x2="480" y2="54" stroke="var(--muted-foreground)" stroke-width="2"/>
+              <rect x="482" y="20" width="180" height="68" rx="12" fill="var(--primary)" opacity="0.22" stroke="var(--primary)" stroke-width="2"/>
+              <text x="572" y="47" fill="var(--foreground)" font-weight="700">3. Direct Investment</text>
+              <text x="572" y="68" fill="var(--muted-foreground)">Risiko &amp; Kontrol Tertinggi</text>
+
+              <text x="340" y="110" fill="var(--primary)" font-weight="700">Prinsip Global Islam: Standardize Sharia Core (Halal-Thayyib) + Adapt Cultural Expression (Glocalization)</text>
+            </g>
+          </svg>`,
+        conv: [
+          {
+            h: '1. Lingkungan Global & 3 Pendekatan Market Entry (Ch. 19 LO 1–2)',
+            pts: [
+              {
+                title: '4 Hambatan Sistem Perdagangan Internasional:',
+                ordered: true,
+                sub: [
+                  '<strong>Tariffs:</strong> Pajak atas produk impor untuk melindungi industri domestik.',
+                  '<strong>Quotas:</strong> Batas jumlah fisik impor.',
+                  '<strong>Exchange Controls:</strong> Pembatasan jumlah valas &amp; nilai tukar.',
+                  '<strong>Nontariff Barriers:</strong> Standar teknis/regulasi lokal (mis. hambatan Amazon di India), di bawah naungan WTO/GATT &amp; zona dagang (EU, USMCA, CPTPP, ASEAN).'
+                ]
+              },
+              '<strong>Ekonomi, Politik &amp; Budaya:</strong> 4 struktur industri (<em>Subsistence</em>, <em>Raw-material exporting</em>, <em>Emerging</em>, <em>Industrial</em>) + sensitivitas budaya (situs Marriott diblokir di Tiongkok karena keliru melabeli Taiwan/Tibet).',
+              {
+                title: '3 Pendekatan Masuk Pasar (Risiko & Kontrol Naik):',
+                ordered: true,
+                sub: [
+                  '<strong>Exporting:</strong> Produksi di negara asal lalu jual ke luar negeri (<em>Indirect</em> vs <em>Direct</em>).',
+                  '<strong>Joint Venturing:</strong> Bermitra dengan lokal — <em>Licensing</em>, <em>Contract Manufacturing</em>, <em>Management Contracting</em>, dan <em>Joint Ownership</em>.',
+                  '<strong>Direct Investment:</strong> Bangun pabrik/fasilitas sendiri (kontrol penuh &amp; efisiensi biaya, tapi risiko politik tertinggi).'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Program Pemasaran Global & Struktur Organisasi (LO 3–4)',
+            pts: [
+              '<strong>Standardized vs Adapted Mix:</strong> Hemat biaya vs responsif lokal ("Think Globally, Act Locally" — L’Oréal; Oreo Indonesia).',
+              {
+                title: '5 Strategi Produk & Komunikasi Global (Fig. 19.3):',
+                ordered: true,
+                sub: [
+                  '<strong>Straight Product Extension:</strong> Produk sama, pesan sama.',
+                  '<strong>Communication Adaptation:</strong> Produk sama, pesan diubah sesuai budaya lokal.',
+                  '<strong>Product Adaptation:</strong> Produk diubah, pesan inti sama.',
+                  '<strong>Dual Adaptation:</strong> Produk &amp; komunikasi sama-sama diadaptasi (Pepsodent Siwak + iklan sunnah).',
+                  '<strong>Product Invention:</strong> Menciptakan produk baru khusus pasar negara tertentu.'
+                ]
+              },
+              {
+                title: '3 Tahap Organisasi Global & Whole-Channel View:',
+                ordered: true,
+                sub: [
+                  '<strong>Export Department:</strong> Manajer ekspor &amp; staf.',
+                  '<strong>International Division:</strong> Dibagi per geografi, produk, atau unit operasi.',
+                  '<strong>Global Organization:</strong> Merencanakan R&amp;D, produksi, dan pemasaran global (didukung <em>Whole-Channel</em>: Markas → <em>Channels between nations</em> → <em>Channels within nations</em>).'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '1. Heterogenitas Pasar Muslim Global & Glocalization Syariah (Handbook Ch. 12)',
+            pts: [
+              {
+                title: '3 Pilar Strategi Internasional Pemasaran Islam:',
+                ordered: true,
+                sub: [
+                  '<strong>Pasar Muslim Tidak Monolitik:</strong> Konsumen Muslim Asia Tenggara (RI/Malaysia), Teluk/GCC, Turki, dan diaspora Eropa/AS sangat berbeda dalam mazhab fikih, budaya, pendapatan, dan ekspresi religiusitas.',
+                  '<strong>Standardize Sharia Core:</strong> Kepatuhan inti halal-haram, anti-riba/gharar, dan <em>Halal Integrity</em> wajib seragam secara global.',
+                  '<strong>Adapt Cultural Expression:</strong> Bahasa, rasa, gaya kesopanan (<em>modesty</em>), musim promo (Ramadan), dan sertifikasi (BPJPH, JAKIM, MUIS, ESMA) wajib diadaptasi lokal.'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Sertifikasi Halal, Ethical Crossover & Geopolitik',
+            pts: [
+              '<strong>Nontariff Hurdle:</strong> Fragmentasi standar sertifikasi halal antarnegara menaikkan biaya audit ekspor.',
+              '<strong>Ethical Crossover (Halal-to-All):</strong> Menjual halal-thayyib sebagai standar kebersihan, keamanan, dan etika universal agar memikat konsumen non-Muslim global.',
+              '<strong>Sensitivitas Country-of-Origin &amp; Geopolitik:</strong> Konsumen Muslim peka pada solidaritas Ummah/boikot; <em>Joint Venturing</em> dengan mitra lokal tepercaya memperkuat legitimasi.'
+            ]
+          }
+        ],
+        connection: 'Halal Hubs global dari Week 9 (Rotterdam, Penang, Dubai) adalah wujud fisik dari "Channels Between Nations" di Week 12, sementara pilihan Standardized vs Adapted di Ch. 19 terhubung langsung ke strategi iklan internasional Ch. 15 (Week 10).',
+        conclusion: 'Pemenang pasar halal global bukan yang menyamaratakan semua negara Muslim, melainkan yang teguh pada standar Syariah sambil adaptif terhadap budaya lokal dan menjangkau konsumen etis lintas iman.'
+      },
+      w13: {
+        id: 'w13',
+        short: 'W13 · Sustainable & Ethics',
+        badge: 'WEEK 13 · SUSTAINABLE MARKETING & ISLAMIC ETHICS',
+        title: 'Sustainable Marketing: Social Responsibility & Islamic Ethics',
+        refs: 'Kotler & Armstrong Ch. 20 · Sandıkcı & Rice (2011) Handbook of Islamic Marketing Ch. 2',
+        simple: 'Pemasaran tidak boleh meraup untung hari ini dengan merusak konsumen dan alam untuk besok. Dalam Islam, keberlanjutan bukan sekadar tren CSR, melainkan mandat manusia sebagai Khalifah (pengurus bumi) untuk mencegah kerusakan (fasad), menegakkan keadilan (’adl), dan mencapai Falah.',
+        helicopter: 'Week 13 adalah mahkota sekaligus kompas moral bagi seluruh mata kuliah MPI. Kritik sosial terhadap pemasaran modern (harga tinggi, penipuan, planned obsolescence, materialisme) menemukan jawaban akarnya pada 5 Prinsip Sustainable Marketing Kotler dan 5 Aksioma Etika Islam serta Maqashid Syariah.',
+        miniSvg: `
+          <svg viewBox="0 0 680 132" class="w-full h-auto">
+            <g font-size="12" text-anchor="middle">
+              <rect x="215" y="10" width="250" height="32" rx="8" fill="var(--primary)" />
+              <text x="340" y="31" fill="var(--primary-foreground)" font-weight="700">TUJUAN AKHIR: FALAH (Dunia &amp; Akhirat)</text>
+
+              <rect x="110" y="52" width="460" height="32" rx="8" fill="var(--chart-6)" opacity="0.2" stroke="var(--chart-6)" stroke-width="1.6"/>
+              <text x="340" y="73" fill="var(--foreground)" font-weight="700">5 Maqashid Syariah: Din · Nafs · ’Aql · Nasl · Mal (Desirable Products)</text>
+
+              <rect x="14" y="94" width="652" height="32" rx="8" fill="var(--success)" opacity="0.16" stroke="var(--success)" stroke-width="1.6"/>
+              <text x="340" y="115" fill="var(--foreground)" font-weight="700">5 Aksioma Etika: Tauhid (Unity) · ’Adl (Equilibrium) · Ikhtiyar (Free Will) · Mas’uliyyah · Ihsan (Anti-Fasad)</text>
+            </g>
+          </svg>`,
+        conv: [
+          {
+            h: '1. Definisi & 3 Dimensi Kritik Sosial terhadap Pemasaran (Ch. 20 LO 1–2)',
+            pts: [
+              '<strong>Sustainable Marketing:</strong> Memenuhi kebutuhan konsumen &amp; bisnis saat ini sekaligus menjaga/meningkatkan kemampuan generasi masa depan (contoh: Unilever Sustainable Living Plan).',
+              {
+                title: '6 Kritik Dampak pada Konsumen Individu:',
+                ordered: true,
+                sub: [
+                  '<strong>Harga tinggi:</strong> Biaya distribusi, promosi, &amp; markup berlebih.',
+                  '<strong>Deceptive practices:</strong> Penipuan harga, promosi, &amp; kemasan.',
+                  '<strong>High-pressure selling:</strong> Tekanan sales agar membeli barang tak dibutuhkan.',
+                  '<strong>Shoddy, harmful, or unsafe products:</strong> Produk mutu buruk atau berbahaya.',
+                  '<strong>Planned obsolescence:</strong> Sengaja dibuat cepat usang (tuduhan Apple perlambat iPhone lama).',
+                  '<strong>Poor service to disadvantaged consumers:</strong> Layanan buruk bagi kelompok kurang mampu.'
+                ]
+              },
+              {
+                title: '3 Kritik pada Masyarakat & Dampak ke Bisnis Lain:',
+                ordered: true,
+                sub: [
+                  '<strong>Materialisme &amp; keinginan palsu</strong> (mendorong konsumerisme berlebih).',
+                  '<strong>Minimnya barang publik (<em>social goods</em>)</strong> dibanding barang privat.',
+                  '<strong>Polusi budaya (<em>cultural pollution</em>)</strong> + praktik anti-kompetitif (akuisisi, <em>barriers to entry</em>).'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Consumerism, Environmentalism & 5 Prinsip Sustainable Marketing (LO 3–5)',
+            pts: [
+              '<strong>Consumerism:</strong> Gerakan terorganisasi memperkuat hak pembeli (aman, terinformasi, dilindungi, konsumsi berkelanjutan).',
+              {
+                title: '4 Strategi Environmental Sustainability (Stuart Hart):',
+                ordered: true,
+                sub: [
+                  '<strong>Pollution Prevention:</strong> Mencegah/meminimalkan limbah sebelum tercipta.',
+                  '<strong>Product Stewardship:</strong> Kelola dampak sepanjang siklus hidup (refill Body Shop, buy-back IKEA).',
+                  '<strong>New Clean Technologies:</strong> Inovasi teknologi bersih demi keunggulan masa depan.',
+                  '<strong>Sustainability Vision:</strong> Peta jalan evolusi produk &amp; kebijakan menuju lestari.'
+                ]
+              },
+              {
+                title: '5 Prinsip Sustainable Marketing:',
+                ordered: true,
+                sub: [
+                  '<strong>Consumer-Oriented Marketing:</strong> Melihat seluruh aktivitas dari sudut pandang konsumen.',
+                  '<strong>Customer-Value Marketing:</strong> Berinvestasi pada penciptaan nilai sejati jangka panjang.',
+                  '<strong>Innovative Marketing:</strong> Terus melakukan perbaikan nyata pada produk &amp; pemasaran.',
+                  '<strong>Sense-of-Mission Marketing:</strong> Mendefinisikan misi perusahaan dalam istilah sosial luas.',
+                  '<strong>Societal Marketing:</strong> Memilih <strong>Desirable Products</strong> (memuaskan sekaligus bermanfaat jangka panjang, bukan <em>Pleasing</em> yang merusak).'
+                ]
+              }
+            ]
+          }
+        ],
+        islam: [
+          {
+            h: '1. Epistemologi Wahyu & 5 Aksioma Etika Bisnis Islam (Handbook Ch. 2)',
+            pts: [
+              'Berbeda dari etika sekuler yang relatif/instrumental (berbuat baik sekadar demi profit/citra), etika Islam bersumber dari <strong>Wahyu (Al-Qur’an &amp; Sunnah)</strong> yang absolut dan berorientasi <strong>Falah</strong>.',
+              {
+                title: '5 Aksioma Etika Islam dalam Bisnis (Naqvi / Beekun / Rice):',
+                ordered: true,
+                sub: [
+                  '<strong>Tauhid (Unity):</strong> Tiada dikotomi antara ibadah di masjid &amp; strategi pemasaran di kantor.',
+                  '<strong>’Adl (Equilibrium / Justice):</strong> Keseimbangan hak penjual, pembeli, karyawan, pesaing, dan alam.',
+                  '<strong>Ikhtiyar (Free Will):</strong> Kebebasan berkreasi &amp; memilih konsumen tanpa paksaan, berbingkai Syariah.',
+                  '<strong>Mas’uliyyah (Responsibility):</strong> Pertanggungjawaban mutlak dunia-akhirat atas setiap keputusan.',
+                  '<strong>Ihsan (Benevolence):</strong> Berbuat kebaikan melampaui kewajiban hukum minimum secara tulus.'
+                ]
+              }
+            ]
+          },
+          {
+            h: '2. Khalifah, Anti-Fasad & 5 Maqashid Syariah',
+            pts: [
+              '<strong>Khalifah &amp; Anti-Fasad:</strong> Manusia adalah pengurus bumi yang haram merusak alam (QS. Al-A’raf [7]: 56; Ar-Rum [30]: 41) — melarang keras <em>greenwashing</em> dan <em>planned obsolescence</em>.',
+              {
+                title: '5 Maqashid Syariah (Kompas Penilaian Produk & Strategi):',
+                ordered: true,
+                sub: [
+                  '<strong>Hifz al-Din:</strong> Menjaga agama &amp; kepatuhan Syariah.',
+                  '<strong>Hifz al-Nafs:</strong> Menjaga jiwa &amp; keselamatan/kesehatan konsumen.',
+                  '<strong>Hifz al-’Aql:</strong> Menjaga akal sehat (bebas manipulasi, alkohol, konten merusak).',
+                  '<strong>Hifz al-Nasl:</strong> Menjaga keturunan &amp; kehormatan keluarga (anti-objektifikasi).',
+                  '<strong>Hifz al-Mal:</strong> Menjaga harta secara halal, transparan, &amp; berkelanjutan.'
+                ]
+              }
+            ]
+          }
+        ],
+        connection: 'Kritik sosial Kotler di Week 13 sejatinya dijawab menyeluruh oleh Week 8–12: harga tinggi/menipu (dijawab W8), produk buruk/tidak aman (dijawab W9 Halal-Thayyib), hard-selling &amp; materialisme (dijawab W10 anti-israf), serta pelanggaran privasi (dijawab W11 Amanah &amp; UU PDP).',
+        conclusion: 'Sustainable Marketing dalam Islam bukanlah program tambahan di akhir tahun, melainkan DNA bisnis sejak niat pertama—menjadikan pemasaran jalan menuju Falah dan rahmatan lil ‘alamin.'
+      }
+    };
+
+    // ==================== DATA: MATRIX ====================
+    const MATRIX_ROWS = [
+      { id: 'w8', label: 'Week 8 · Pricing', conv: 'Maksimalkan laba & pangsa pasar dalam koridor biaya–nilai; dibatasi hukum anti-kartel & anti-deceptive.', islam: 'Harga = Covenant disaksikan Allah; pasar bebas bertanggung jawab (Muhtasib turun saat ihtikar); empati kebutuhan pokok & hindari ghabn fahisy.' },
+      { id: 'w9', label: 'Week 9 · Channels', conv: 'Efisiensi biaya, kecepatan, ketersediaan, VMS/HMS, & pengalaman omni-channel mulus.', islam: 'Halal Integrity end-to-end (segregasi armada/gudang/alat + lab uji + traceability + Takaful); Halal Hubs & Koperasi Syariah.' },
+      { id: 'w10', label: 'Week 10 · IMC & Promo', conv: 'Pesan konsisten menembus clutter (Madison & Vine), push/pull, memaksimalkan ROAI & GMV.', islam: 'Promosi = Janji (Kisah Arqoob) & Extended Accountability; anti-objektifikasi, anti-maysir, anti-fitnah; WOM = Nasihah & sponsorship syariah.' },
+      { id: 'w11', label: 'Week 11 · Digital 2026', conv: 'Optimasi funnel, data personalisasi, A/B test, Shoppertainment, GEO, & AI Agents.', islam: '5 prinsip muamalah (anti-dzalim, gharar, riba, maisir + maslahah); Shiddiq, Amanah data (UU PDP), Tabayyun (Fatwa MUI 24/2017), AI = Wakalah.' },
+      { id: 'w12', label: 'Week 12 · Global', conv: 'Skala ekonomi, pilihan entry mode (Export/JV/FDI), keseimbangan standardization vs adaptation.', islam: 'Pasar Muslim heterogen: Standardize Sharia Core, Adapt Cultural Expression; Halal-Thayyib sebagai Ethical Crossover global.' },
+      { id: 'w13', label: 'Week 13 · Sustainability', conv: 'Triple bottom line, consumerism, environmentalism (Hart), 5 prinsip sustainable & CSR.', islam: 'Berakar pada Tauhid, Khalifah, ’Adl, Ikhtiyar, Mas’uliyyah, Ihsan, Anti-Fasad & Maqashid Syariah menuju Falah (dunia-akhirat).' }
+    ];
+
+    // ==================== DATA: GLOSSARY (30 TERMS) ====================
+    const GLOSSARY = [
+      { w: 'w8', term: 'Muhtasib', bahasa: 'Dari kata Arab hisbah (perhitungan/pengawasan); pengawas atau pemeriksa.', istilah: 'Otoritas pengawas pasar dalam pemerintahan Islam yang menjaga kejujuran timbangan, kualitas barang, moral transaksi, dan mencegah manipulasi harga.' },
+      { w: 'w8', term: 'Tas’ir', bahasa: 'Dari kata si’r (harga); berarti penetapan atau pematokan harga.', istilah: 'Intervensi pemerintah menetapkan batas harga pasar saat terjadi distorsi zalim (penimbunan, kartel, monopoli kebutuhan pokok).' },
+      { w: 'w8', term: 'Ihtikar', bahasa: 'Dari kata hakara (menahan/menumpuk); penimbunan.', istilah: 'Menimbun barang (terutama kebutuhan pokok) saat pasokan terbatas demi menciptakan kelangkaan buatan dan menjualnya pada harga melambung.' },
+      { w: 'w8', term: 'Ghabn Fahisy', bahasa: 'Ghabn (kerugian dalam tukar-menukar) + fahisy (ekstrem/melampaui batas).', istilah: 'Ketimpangan harga ekstrem jauh di atas harga pasar wajar sehingga menzalimi salah satu pihak.' },
+      { w: 'w8', term: 'Najasy', bahasa: 'Menghalau atau membangkitkan/memancing buruan.', istilah: 'Rekayasa penawaran palsu (shill bidding) agar pembeli asli terpancing membayar lebih mahal dari nilai wajar.' },
+      { w: 'w8', term: 'Target Costing', bahasa: 'Target (sasaran) + costing (penetapan biaya).', istilah: 'Penetapan harga terbalik: dimulai dari harga jual ideal yang sanggup dibayar konsumen, lalu mundur merancang biaya produksi.' },
+      { w: 'w9', term: 'Halal & Thayyib', bahasa: 'Halal (diperbolehkan/lepas dari larangan); Thayyib (baik, bersih, sehat, bermutu).', istilah: 'Standar ganda konsumsi Islam (QS. 2:168): sah secara hukum fikih sekaligus higienis, bergizi, aman, etis, dan bebas mudarat.' },
+      { w: 'w9', term: 'Halal Integrity', bahasa: 'Halal + Integrity (keutuhan/konsistensi tanpa cacat).', istilah: 'Keutuhan status halal suatu produk secara tak terputus sepanjang rantai pasok (hulu ke hilir) hingga konsumen, bebas kontaminasi silang.' },
+      { w: 'w9', term: 'Disintermediation', bahasa: 'Dis- (penghilangan) + intermediation (perantaraan).', istilah: 'Pemangkasan perantara tradisional oleh produsen (jual langsung) atau penggantian ritel lama oleh perantara digital baru.' },
+      { w: 'w9', term: 'Showrooming & Webrooming', bahasa: 'Showroom (ruang pamer) / Web (internet).', istilah: 'Showrooming: cek barang di toko fisik lalu beli online. Webrooming: riset ulasan/harga online lalu beli di toko fisik.' },
+      { w: 'w9', term: 'Takaful', bahasa: 'Dari akar kata Arab kafala (saling menanggung/menjamin).', istilah: 'Asuransi syariah berbasis tolong-menolong (ta’awun) dan berbagi risiko tanpa riba, gharar, dan maisir—elemen pendukung logistik Islami.' },
+      { w: 'w10', term: 'Extended Accountability', bahasa: 'Extended (diperluas) + Accountability (pertanggungjawaban).', istilah: 'Konsep Alserhan bahwa pemasar bertanggung jawab ganda: horizontal ke stakeholders di dunia dan vertikal ke Allah SWT di akhirat.' },
+      { w: 'w10', term: 'Muraqabah', bahasa: 'Dari akar kata raqaba (mengawasi/memperhatikan).', istilah: 'Kesadaran batin terus-menerus bahwa Allah SWT mengawasi setiap niat & tindakan bisnis—menjadi kontrol internal anti-manipulasi.' },
+      { w: 'w10', term: 'Nasihah', bahasa: 'Dari kata nasaha (murni/tulus/memperbaiki).', istilah: 'Nasihat tulus demi kebaikan sesama; dalam Pemasaran Islam, Word-of-Mouth diposisikan sebagai nasihah merekomendasikan produk halalan thayyiban.' },
+      { w: 'w10', term: 'Israf & Tabdzir', bahasa: 'Israf (melampaui batas); Tabdzir (menghambur-hamburkan).', istilah: 'Israf: boros dalam hal halal; Tabdzir: membelanjakan harta untuk hal haram/sia-sia. Iklan Islami dilarang memicu keduanya.' },
+      { w: 'w10', term: 'Madison & Vine', bahasa: 'Persimpangan Madison Avenue (pusat iklan NY) & Vine Street (pusat hiburan Hollywood).', istilah: 'Strategi menggabungkan iklan dengan hiburan (branded entertainment / brand integration) untuk menembus clutter.' },
+      { w: 'w11', term: 'Tadlis', bahasa: 'Dari kata dals (kegelapan/menyembunyikan).', istilah: 'Penipuan transaksi dengan sengaja menyembunyikan cacat/informasi penting (misal overclaim skincare atau foto produk menipu).' },
+      { w: 'w11', term: 'Tabayyun', bahasa: 'Dari akar kata bayyana (menjelaskan/mencari kejelasan).', istilah: 'Verifikasi dan klarifikasi kebenaran informasi sebelum mempercayai atau memublikasikannya (QS. Al-Hujurat [49]: 6).' },
+      { w: 'w11', term: 'Wakalah', bahasa: 'Dari kata wakala (menyerahkan/mewakilkan urusan).', istilah: 'Akad pelimpahan kuasa dari muwakkil ke wakil; kerangka fikih untuk memahami transaksi oleh AI Agent (Agentic Commerce).' },
+      { w: 'w11', term: 'Shoppertainment', bahasa: 'Shopping (belanja) + Entertainment (hiburan).', istilah: 'Model perdagangan digital yang memadukan video/live streaming hiburan, komunitas, dan checkout instan di satu layar.' },
+      { w: 'w11', term: 'GEO (Generative Engine Optimization)', bahasa: 'Generative Engine (mesin AI generatif) + Optimization.', istilah: 'Optimasi data produk & konten kredibel agar merek dikutip secara akurat oleh jawaban AI (seperti Google AI Overviews/Gemini).' },
+      { w: 'w11', term: 'CRM & CEM', bahasa: 'Customer Relationship / Experience Management.', istilah: 'CRM mengelola data & hubungan pelanggan untuk Customer Lifetime Value; CEM mengelola total pengalaman emosional-fungsional di tiap titik sentuh.' },
+      { w: 'w12', term: 'Glocalization', bahasa: 'Globalization + Localization.', istilah: 'Strategi beroperasi global dengan tetap mengadaptasi detail produk, pesan, dan budaya sesuai konteks lokal (Think Globally, Act Locally).' },
+      { w: 'w12', term: 'Nontariff Trade Barrier', bahasa: 'Non-tariff (bukan bea cukai) + barrier (hambatan).', istilah: 'Hambatan dagang selain pajak impor, seperti kuota, standar teknis, birokrasi, atau perbedaan standar sertifikasi halal antarnegara.' },
+      { w: 'w12', term: 'Price Escalation', bahasa: 'Price (harga) + Escalation (lonjakan bertahap).', istilah: 'Melambungnya harga produk ekspor di negara tujuan akibat akumulasi biaya kirim, tarif impor, kurs, dan margin berlapis.' },
+      { w: 'w12', term: 'Ethical Crossover (Halal-to-All)', bahasa: 'Ethical (beretika) + Crossover (lintas segmen).', istilah: 'Memosisikan produk halal-thayyib sebagai standar universal produk bersih, aman, dan etis agar diminati pula oleh non-Muslim global.' },
+      { w: 'w13', term: 'Planned Obsolescence', bahasa: 'Planned (direncanakan) + Obsolescence (keusangan).', istilah: 'Strategi sengaja membuat produk cepat usang (fisik, gaya, atau software) agar konsumen terpaksa membeli versi baru lebih cepat.' },
+      { w: 'w13', term: 'Khalifah & Fasad', bahasa: 'Khalifah (wakil/pengurus); Fasad (kerusakan/pembusukan).', istilah: 'Mandat ilahi manusia mengelola bumi secara lestari sekaligus larangan keras merusak ekosistem & tatanan sosial (QS. 7:56; 30:41).' },
+      { w: 'w13', term: 'Falah & Ihsan', bahasa: 'Falah (keberuntungan/kesuksesan); Ihsan (berbuat sebaik mungkin).', istilah: 'Falah: kesejahteraan & keberkahan dunia-akhirat. Ihsan: berbuat kebaikan melampaui kewajiban hukum minimum dengan kesadaran diawasi Allah.' },
+      { w: 'w13', term: 'Maqashid Syariah', bahasa: 'Maqashid (tujuan-tujuan) + Syariah (jalan/hukum Islam).', istilah: 'Lima tujuan pokok hukum Islam: menjaga agama (din), jiwa (nafs), akal (’aql), keturunan (nasl), dan harta (mal).' }
+    ];
+
+    // ==================== DATA: TOULMIN CASES ====================
+    const TOULMIN_CASES = [
+      {
+        id: 'c1',
+        weeks: 'Week 10 + Week 11 + Week 13',
+        title: 'Kasus 1: Overclaim Skincare oleh Affiliate Creator di TikTok Live & Krisis PR',
+        scenario: 'Sebuah merek skincare halal lokal menggandeng puluhan affiliate creator di TikTok Live. Demi mengejar komisi besar, beberapa kreator mengklaim produk dapat "memutihkan permanen dalam 3 hari" padahal tidak ada uji klinisnya. Video ekspos lab independen pun viral dan BPOM turun tangan.',
+        claim: 'Klaim berlebihan (overclaim) oleh affiliate creator merupakan bentuk tadlis dan pelanggaran janji promosi yang tanggung jawab hukum sekaligus moralnya tetap melekat pada pemilik merek, bukan hanya pada kreator.',
+        grounds: 'Kasus nyata ekspos lab "Doktif" & pencabutan izin edar 4 produk oleh BPOM (Agu 2025), kasus krisis overclaim AQUA (2025), serta aturan Etika Pariwara Indonesia (EPI 2020) yang mewajibkan bukti riset terverifikasi atas klaim kinerja.',
+        warrant: 'Berdasarkan konsep Extended Accountability & Promotions as Promises (Alserhan, 2011, Ch. 5), prinsip Shiddiq & Tabayyun (QS. Al-Hujurat [49]: 6), serta Fatwa MUI No. 24/2017, merek wajib melakukan pre-clearance materi brief afiliasi dan menghentikan kerja sama kreator yang menyebar informasi menyesatkan demi menjaga Maqashid Syariah (Hifz al-Nafs & Hifz al-Mal).'
+      },
+      {
+        id: 'c2',
+        weeks: 'Week 11 + Week 13',
+        title: 'Kasus 2: Agentic Commerce (AI Agent Berbelanja untuk Konsumen) & Privasi Data',
+        scenario: 'Seorang konsumen menggunakan asisten AI untuk memesan paket suplemen halal secara otomatis berdasarkan riwayat kesehatannya. Ternyata AI membeli produk yang mengandung bahan syubhat karena data produk tidak lengkap, sekaligus membagikan data preferensi kesehatan konsumen ke pihak ketiga tanpa izin eksplisit.',
+        claim: 'Dalam transaksi Agentic Commerce yang bermasalah, pertanggungjawaban terbagi secara proporsional antara penjual (kelalaian transparansi/tadlis) dan penyedia platform AI (pelanggaran amanah data & batas kuasa perwakilan).',
+        grounds: 'Data e-Conomy SEA 2026 menunjukkan 4 dari 5 pengguna AI di Indonesia terbuka mendelegasikan transaksi ke AI Agent; sementara UU PDP No. 27/2022 & PP No. 33/2026 (Pasal 185) menetapkan wajib consent dan denda hingga 2% omzet tahunan atas pelanggaran data pribadi.',
+        warrant: 'Dalam etika komersial Islam (Slide Kotler Ch. 17 FEB UI), relasi konsumen dan AI Agent merupakan bentuk modern akad Wakalah (perwakilan): penerima mandat wajib bertindak amanah sesuai batas izin, tidak menimbulkan mudarat (la dharar), dan penjual wajib menyediakan data halal yang transparan & machine-readable.'
+      },
+      {
+        id: 'c3',
+        weeks: 'Week 9 + Week 10 + Week 11',
+        title: 'Kasus 3: Ketergantungan Platform (TikTok LIVE Shutdown Agu 2025) & Strategi Omni-Channel',
+        scenario: 'Sebuah merek mukena Muslimah meraih 65% total omzetnya dari siaran TikTok LIVE. Ketika fitur LIVE mendadak dinonaktifkan selama 4 hari pada akhir Agustus 2025 di tengah aksi protes nasional, arus kas langsung anjlok dan merek bingung apakah tetap harus memaksakan promo diskon di kanal lain.',
+        claim: 'Ketergantungan ekstrem pada satu platform digital melanggar prinsip manajemen risiko usaha (hifz al-mal); UMKM Muslim wajib membangun arsitektur Omni-Channel berbasis owned media dan menerapkan komunikasi krisis yang empatik ("read the room").',
+        grounds: 'Penonaktifan sukarela TikTok LIVE (30 Agu 2025) berdampak pada lebih dari 100 juta audiens & ribuan UMKM; sebaliknya, peritel seperti Alfagift dan Sociolla tetap tangguh berkat integrasi single customer ID di aplikasi mandiri, toko fisik, dan komunitas.',
+        warrant: 'Merujuk Kotler Ch. 12, 13, 17 (Multichannel/Omni-channel Strategy) dan Humaeriyah et al. (2024), diversifikasi saluran + basis data pelanggan mandiri (website, WhatsApp opt-in) menjaga keberlanjutan harta (hifz al-mal), sementara menunda hard-selling saat krisis sosial mencerminkan nilai hikmah, kepedulian, dan akuntabilitas terhadap Ummah (Alserhan, 2011).'
+      },
+      {
+        id: 'c4',
+        weeks: 'Week 8 + Week 9 + Week 12',
+        title: 'Kasus 4: Ekspansi Global Merek Kosmetik/F&B Halal Indonesia ke Eropa & Timur Tengah',
+        scenario: 'Merek lokal halal Indonesia ingin berekspansi ke Belanda (pasar diaspora & konsumen etis Eropa) serta UEA (pasar Muslim berdaya beli tinggi). Manajemen bimbang antara menyamakan seluruh produk-iklan demi hemat biaya atau melakukan adaptasi lokal.',
+        claim: 'Ekspansi global merek halal Indonesia akan paling efektif bila menerapkan strategi Dual Adaptation (Standardize Sharia Core, Adapt Cultural Expression), memanfaatkan Halal Hubs internasional, dan mengusung positioning Ethical Crossover di Eropa.',
+        grounds: 'Port of Rotterdam telah memiliki zona & gudang halal khusus sejak 2009 sebagai gerbang Eropa, sedangkan Dubai menjadi konektor logistik Timur–Barat (Alserhan, 2011, Ch. 6); di sisi lain perbedaan sertifikasi halal (BPJPH vs ESMA/Eropa) menjadi nontariff trade barrier utama (Kotler Ch. 19).',
+        warrant: 'Sandıkcı & Rice (2011, Ch. 12) menegaskan bahwa pasar Muslim global bersifat heterogen secara budaya dan ekonomi. Dengan menstandardisasi Halal Integrity (W9) namun mengadaptasi harga sesuai daya beli (W8/W12), bahasa/visual iklan (W10/W12), dan memosisikan Halal-Thayyib sebagai standar produk bersih-etis bagi non-Muslim, merek memperoleh keunggulan kompetitif berkelanjutan.'
+      }
+    ];
+
+    // ==================== DATA: 12 HOTS QUIZ ====================
+    const QUIZ = [
+      {
+        w: 'Week 8',
+        q: 'Dalam koridor harga (Kotler Ch. 10), jika sebuah kafe menetapkan harga kopi di atas persepsi nilai pelanggan namun masih di bawah biaya tetapnya, apa dampak utama dari pelanggaran batas atas (price ceiling)?',
+        opts: [
+          'Perusahaan tetap untung karena margin kontribusi positif',
+          'Tidak ada permintaan karena pelanggan merasa manfaat tidak sepadan dengan pengorbanan',
+          'Terjadi predatory pricing menurut hukum persaingan usaha',
+          'Muhtasib otomatis mewajibkan strategi market-penetration'
+        ],
+        ans: 1,
+        exp: 'Batas atas (price ceiling) adalah persepsi nilai pelanggan (Customer Value-Based). Jika harga melebihi nilai yang dipersepsikan pelanggan, tidak akan ada permintaan (Kotler et al., 2024, Ch. 10).'
+      },
+      {
+        w: 'Week 8',
+        q: 'Sebuah gerai kopi memiliki Biaya Tetap Rp3.000.000/bulan, Biaya Variabel Rp48.333/cup, dan Harga Jual Rp58.000/cup. Berapa volume impas (BEP) per bulan?',
+        opts: ['± 180 cup', '± 311 cup', '± 518 cup', '± 600 cup'],
+        ans: 1,
+        exp: 'BEP = FC ÷ (P − VC) = 3.000.000 ÷ (58.000 − 48.333) = 3.000.000 ÷ 9.667 ≈ 311 cup/bulan. (518 cup adalah volume untuk target EBIT Rp2.000.000).'
+      },
+      {
+        w: 'Week 8',
+        q: 'Kapan otoritas negara/Muhtasib dibenarkan melakukan intervensi harga (tas’ir) dalam perspektif Pemasaran Islam (Alserhan Ch. 4)?',
+        opts: [
+          'Setiap saat pada semua jenis barang mewah agar harga seragam nasional',
+          'Ketika terjadi kenaikan harga akibat kelangkaan pasokan alami semata',
+          'Ketika terjadi distorsi pasar yang zalim seperti penimbunan (ihtikar), kartel, atau manipulasi pasokan kebutuhan pokok',
+          'Ketika perusahaan menerapkan strategi value-added pricing yang transparan'
+        ],
+        ans: 2,
+        exp: 'Islam pada prinsipnya menghormati mekanisme pasar bebas yang jujur; intervensi Muhtasib (tas’ir) dilakukan saat ada kezaliman pasar seperti ihtikar atau manipulasi (Alserhan, 2011, Ch. 4).'
+      },
+      {
+        w: 'Week 9 · Koreksi Slide!',
+        q: 'Manakah pengelompokan yang TEPAT terkait pemain pelabuhan/logistik halal global menurut Alserhan (Ch. 6)?',
+        opts: [
+          'Malaysia, Dubai, dan Turki adalah negara non-Muslim yang memperkuat diri sebagai Halal Hub',
+          'Brasil, Selandia Baru, dan Belanda (Port of Rotterdam) adalah negara non-Muslim berpengaruh kuat; Malaysia (Penang), Dubai, dan Turki adalah hub mayoritas Muslim',
+          'Port of Rotterdam baru mengakui produk halal pada 2025 setelah PP Tunas berlaku',
+          'Halal Integrity hanya perlu dijaga di tahap manufaktur pabrik, tidak perlu di pergudangan'
+        ],
+        ans: 1,
+        exp: 'Waspada typo Slide 27 Kel. 5! Brasil, Selandia Baru, dan Belanda (Port of Rotterdam sejak 2009) adalah negara non-Muslim berpengaruh kuat di logistik/ekspor halal; sedangkan Malaysia (PIHH Penang), Dubai, dan Turki adalah negara/hub mayoritas Muslim (Alserhan, 2011, Ch. 6).'
+      },
+      {
+        w: 'Week 9',
+        q: 'Koperasi Syariah 212 (212 Mart) dan Sakinah Mart dalam klasifikasi ritel Kotler Ch. 13 berdasarkan bentuk organisasi (organizational approach) termasuk kategori apa?',
+        opts: ['Corporate Chain', 'Voluntary Chain', 'Retailer Cooperative', 'Category Killer'],
+        ans: 2,
+        exp: '212 Mart dan Sakinah Mart adalah contoh Retailer Cooperative (koperasi ritel), di mana anggota/peritel independen bersatu membentuk operasi grosir/merchandising bersama secara syariah (Slide Ch. 13 FEB UI).'
+      },
+      {
+        w: 'Week 10 · Koreksi Slide!',
+        q: 'Manakah pasangan alat Promotion Mix beserta filter etika Islam Alserhan (Ch. 5) yang BENAR (tidak tertukar)?',
+        opts: [
+          'Personal Selling = kupon & diskon jangka pendek; filter Islam: bebas judi',
+          'Sales Promotion = tenaga penjual bertindak sebagai penasihat tulus tanpa hard-selling',
+          'Sales Promotion = insentif jangka pendek (diskon asli tanpa markup palsu & bebas maysir); Personal Selling = interaksi langsung sebagai penasihat tulus (anti hard-selling)',
+          'Public Relations = iklan berbayar non-personal dengan musik keras'
+        ],
+        ans: 2,
+        exp: 'Hati-hati pada Slide 4 & 26 Kel. 8 yang sempat tertukar! Sales Promotion adalah insentif jangka pendek (diskon jujur, bebas maysir), sedangkan Personal Selling adalah interaksi personal (penasihat tulus, dilarang hard-selling).'
+      },
+      {
+        w: 'Week 10',
+        q: 'Dalam Alserhan Ch. 5, "Kisah Arqoob" yang terus menunda-nunda pemberian kurma hingga habis dipanen digunakan untuk mengilustrasikan prinsip apa dalam promosi Islam?',
+        opts: [
+          'Gradualism (penyampaian pesan secara bertahap)',
+          'Promotions as Promises — dilarang memberi janji kosong atau fine print yang menyesatkan',
+          'Sponsorship selektif dari lembaga non-ribawi',
+          'Push strategy dalam saluran distribusi'
+        ],
+        ans: 1,
+        exp: 'Kisah Arqoob menjadi teladan buruk tentang ingkar janji. Bagi pemasar Muslim, setiap klaim promosi adalah janji yang wajib realistis dan ditepati (Alserhan, 2011, Ch. 5).'
+      },
+      {
+        w: 'Week 10',
+        q: 'Mengapa kasus kritik publik terhadap klaim "air pegunungan" AQUA (2025) menjadi pelajaran penting di Kotler Ch. 15?',
+        opts: [
+          'Karena membuktikan TV sudah tidak lagi memiliki porsi belanja iklan di Indonesia',
+          'Karena menunjukkan klaim periklanan (advertising claims) secara langsung menciptakan eksposur PR sehingga kejujuran klaim dan rencana krisis harus berjalan beriringan',
+          'Karena membuktikan iklan komparatif langsung selalu diperbolehkan EPI 2020',
+          'Karena membuktikan GMV selalu sama dengan profit'
+        ],
+        ans: 1,
+        exp: 'Slide Ch. 15 FEB UI menyoroti bahwa klaim iklan yang dipertanyakan publik (overclaim) segera memicu krisis PR, yang harus dijawab dengan bukti transparan, pakar, dan kepatuhan pada aturan kejujuran EPI.'
+      },
+      {
+        w: 'Week 11',
+        q: 'Dalam kerangka Pemasaran Islam pada Slide Kotler Ch. 17 (Update Nov 2026), konsep "Agentic Commerce" (AI Agent yang mencari, membandingkan, dan bertransaksi mewakili konsumen) paling tepat dianalogikan dengan akad fikih apa?',
+        opts: ['Ihtikar', 'Wakalah (perwakilan/agency)', 'Maisir', 'Najasy'],
+        ans: 1,
+        exp: 'Karena AI Agent bertindak dan bertransaksi atas nama pembeli (4 dari 5 pengguna AI RI terbuka dengan pengamanan), hal ini merupakan bentuk modern akad Wakalah dalam etika komersial Islam.'
+      },
+      {
+        w: 'Week 11',
+        q: 'Berapa batas maksimal denda administratif dalam PP No. 33/2026 (pelaksana UU PDP) bagi perusahaan yang melanggar perlindungan data pribadi, dan prinsip Islam apa yang paling selaras dengannya?',
+        opts: [
+          'Maksimal 0,1% omzet tahunan; selaras dengan prinsip Israf',
+          'Maksimal 2% dari pendapatan tahunan; selaras dengan prinsip Amanah',
+          'Maksimal Rp10 juta tetap; selaras dengan prinsip Maysir',
+          'Tidak ada denda finansial; selaras dengan prinsip Puffery'
+        ],
+        ans: 1,
+        exp: 'PP No. 33/2026 Pasal 185 menetapkan denda hingga 2% dari pendapatan tahunan. Dalam Islam, menjaga data pribadi pelanggan secara jujur dan sesuai izin (consent) adalah perwujudan prinsip Amanah.'
+      },
+      {
+        w: 'Week 12',
+        q: 'Ketika Unilever menciptakan varian "Pepsodent Siwak & Habbatussauda" sekaligus merancang iklan bertema sunnah khusus untuk pasar Muslim Indonesia, strategi global Kotler Ch. 19 apa yang sedang dijalankan?',
+        opts: [
+          'Straight Product Extension',
+          'Communication Adaptation saja',
+          'Dual Adaptation (adaptasi produk sekaligus adaptasi komunikasi)',
+          'Uniform Pricing Strategy'
+        ],
+        ans: 2,
+        exp: 'Mengubah formulasi produk (tambah siwak & habbatussauda) sekaligus mengubah pesan promosinya (bernuansa sunnah) adalah contoh klasik Dual Adaptation (Kotler Ch. 15 & Ch. 19).'
+      },
+      {
+        w: 'Week 13',
+        q: 'Tuduhan bahwa produsen smartphone sengaja memperlambat perangkat lama lewat pembaruan software agar konsumen segera membeli seri baru merupakan kritik sosial pemasaran bernama apa, dan nilai Islam apa yang dilanggarnya?',
+        opts: [
+          'Cultural pollution; melanggar prinsip Gradualism',
+          'Planned obsolescence; melanggar prinsip ’Adl (keadilan), Amanah, serta mendorong Fasad (limbah elektronik) & Israf',
+          'Product stewardship; melanggar prinsip Ihsan',
+          'Consumerism; melanggar prinsip Maslahah'
+        ],
+        ans: 1,
+        exp: 'Sengaja membuat produk cepat usang adalah Planned Obsolescence (Kotler Ch. 20). Dalam etika Islam (Handbook Ch. 2), ini mencederai keadilan (’adl), merugikan harta pembeli (hifz al-mal), dan memicu kerusakan lingkungan (fasad).'
+      }
+    ];
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = 'main-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ' +
+          (active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'bg-transparent text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]');
+      });
+    }
+
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== MINDMAP INSPECTOR ====================
+    function inspectNode(key) {
+      const badge = document.getElementById('insp-badge');
+      const title = document.getElementById('insp-title');
+      const desc = document.getElementById('insp-desc');
+      const btn = document.getElementById('insp-action-btn');
+
+      if (key === 'core') {
+        badge.textContent = 'INTI PARUH UAS';
+        title.textContent = 'End-to-End Islamic Marketing Value System';
+        desc.textContent = 'Teknik pemasaran modern (Kotler & Sachdev) adalah mesin penggeraknya, sedangkan Syariah & Etika Islam (Alserhan, Humaeriyah, Sandıkcı & Rice) adalah kompas dan rem moralnya menuju Falah.';
+        btn.textContent = 'Mulai dari Week 8 →';
+        btn.onclick = () => openWeekFromMap('w8');
+        return;
+      }
+      const w = WEEKS[key];
+      badge.textContent = w.badge;
+      title.textContent = w.title;
+      desc.textContent = w.simple;
+      btn.textContent = 'Buka Bedah ' + w.short.split(' ')[0] + ' →';
+      btn.onclick = () => openWeekFromMap(key);
+    }
+
+    function openWeekFromMap(weekId) {
+      state.activeWeek = weekId;
+      switchTab('weeks');
+      renderWeekPills();
+      renderWeekDetail();
+    }
+
+    // ==================== WEEK DETAIL RENDERER ====================
+    function renderWeekPills() {
+      const container = document.getElementById('week-pills');
+      container.innerHTML = Object.values(WEEKS).map(w => {
+        const isAct = state.activeWeek === w.id;
+        const isDone = !!state.mastered[w.id];
+        return `
+          <button onclick="selectWeek('${w.id}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
+            isAct
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+          }">
+            <span>${isDone ? '✅' : '○'}</span>
+            <span>${w.short}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectWeek(id) {
+      state.activeWeek = id;
+      renderWeekPills();
+      renderWeekDetail();
+    }
+
+    function setLens(lens) {
+      state.activeLens = lens;
+      document.querySelectorAll('.lens-btn').forEach(b => {
+        const act = b.dataset.lens === lens;
+        b.className = 'lens-btn px-2.5 py-1 rounded-lg font-semibold cursor-pointer ' +
+          (act ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      });
+      renderWeekDetail();
+    }
+
+    document.querySelectorAll('.lens-btn').forEach(b => {
+      b.addEventListener('click', () => setLens(b.dataset.lens));
+    });
+
+    function toggleMastered(weekId) {
+      state.mastered[weekId] = !state.mastered[weekId];
+      saveState();
+      updateProgressUI();
+      renderWeekPills();
+      renderWeekDetail();
+    }
+
+    function renderPointItem(p) {
+      if (typeof p === 'string') {
+        return `<li class="leading-relaxed">${p}</li>`;
+      }
+      const tag = p.ordered ? 'ol' : 'ul';
+      const listCls = p.ordered ? 'list-decimal' : 'list-disc';
+      return `
+        <li class="space-y-1.5 list-none -ml-4 pt-1">
+          <div class="font-bold text-[var(--foreground)]">${p.title}</div>
+          <${tag} class="${listCls} pl-5 ml-1.5 border-l-2 border-[var(--border)] space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)]">
+            ${p.sub.map(s => `<li class="leading-relaxed">${s}</li>`).join('')}
+          </${tag}>
+        </li>
+      `;
+    }
+
+    function renderWeekDetail() {
+      const w = WEEKS[state.activeWeek];
+      const isDone = !!state.mastered[w.id];
+      const showConv = state.activeLens === 'all' || state.activeLens === 'conv';
+      const showIslam = state.activeLens === 'all' || state.activeLens === 'islam';
+      const weekTerms = GLOSSARY.filter(g => g.w === w.id);
+
+      const container = document.getElementById('week-detail-container');
+      container.innerHTML = `
+        <!-- Header Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div class="space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold soft-primary text-[var(--primary)]">${w.badge}</span>
+              <h2 class="text-lg sm:text-xl font-bold">${w.title}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Referensi: ${w.refs}</p>
+            </div>
+            <button onclick="toggleMastered('${w.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              isDone
+                ? 'soft-success text-[var(--success)] border-[var(--success)]'
+                : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+            }">
+              ${isDone ? '✅ Sudah Dikuasai' : '☐ Tandai Sudah Kuasai'}
+            </button>
+          </div>
+
+          <!-- 1. Versi Sederhana & Helicopter View -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary)]">1. 💡 VERSI SEDERHANA</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${w.simple}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary)]">2. 🚁 HELICOPTER VIEW</div>
+              <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${w.helicopter}</p>
+            </div>
+          </div>
+
+          <!-- Visual Diagram Mini -->
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto">
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mb-2">📊 Peta Visual Inti ${w.short}</div>
+            <div class="min-w-[540px]">${w.miniSvg}</div>
+          </div>
+        </div>
+
+        <!-- 3. First-Principles Breakdown (Dual Lens) -->
+        <div class="grid grid-cols-1 ${showConv && showIslam ? 'lg:grid-cols-2' : ''} gap-4">
+          ${showConv ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2.5">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold soft-chart1 text-[var(--foreground)]">KERANGKA KONVENSIONAL</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Kotler / Sachdev &amp; Kasus RI</span>
+              </div>
+              ${w.conv.map(sec => `
+                <div class="space-y-2.5">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">${sec.h}</h3>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+                    ${sec.pts.map(renderPointItem).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${showIslam ? `
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2.5">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold soft-success text-[var(--success)]">LENSA PEMASARAN ISLAM</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Alserhan / Syariah / Dalil</span>
+              </div>
+              ${w.islam.map(sec => `
+                <div class="space-y-2.5">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">${sec.h}</h3>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+                    ${sec.pts.map(renderPointItem).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Mini Kamus Minggu Ini -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">📖 Istilah Kunci ${w.short} (Bahasa &amp; Istilah)</h3>
+            <button onclick="switchTab('glossary')" class="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer">Buka Flashcard Lengkap →</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${weekTerms.map(t => `
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+                <div class="font-bold text-[var(--foreground)]">${t.term}</div>
+                <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--primary)]">Bahasa:</strong> ${t.bahasa}</div>
+                <div class="text-[var(--muted-foreground)]"><strong class="text-[var(--success)]">Istilah:</strong> ${t.istilah}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 4. Koneksi & Kesimpulan -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--primary)]">🔗 KONEKSI ANTARBAGIAN (CAUSE &amp; EFFECT)</div>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${w.connection}</p>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[var(--success)]">🏁 KESIMPULAN INTI</div>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--foreground)] font-medium">${w.conclusion}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== PRICING SIMULATOR ====================
+    const fmtRp = n => {
+      const neg = n < 0 ? '-' : '';
+      return neg + 'Rp' + Math.round(Math.abs(n)).toLocaleString('id-ID');
+    };
+
+    function updatePricingSim() {
+      const fc = Number(document.getElementById('sim-fc').value);
+      const vc = Number(document.getElementById('sim-vc').value);
+      const price = Number(document.getElementById('sim-price').value);
+      const target = Number(document.getElementById('sim-target').value);
+      const vol = Number(document.getElementById('sim-vol').value);
+
+      document.getElementById('val-fc').textContent = fmtRp(fc);
+      document.getElementById('val-vc').textContent = fmtRp(vc);
+      document.getElementById('val-price').textContent = fmtRp(price);
+      document.getElementById('val-target').textContent = fmtRp(target);
+      document.getElementById('val-vol').textContent = vol + ' cup';
+
+      const cm = price - vc;
+      const profit = cm * vol - fc;
+      const markupPct = vc > 0 ? ((price - vc) / vc) * 100 : 0;
+
+      document.getElementById('out-cm').textContent = fmtRp(cm);
+      document.getElementById('out-cm').className = 'text-sm sm:text-base font-mono font-bold mt-1 ' + (cm > 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+
+      if (cm > 0) {
+        const bep = Math.ceil(fc / cm);
+        const tvol = Math.ceil((fc + target) / cm);
+        document.getElementById('out-bep').textContent = bep.toLocaleString('id-ID') + ' cup';
+        document.getElementById('out-tvol').textContent = tvol.toLocaleString('id-ID') + ' cup';
+      } else {
+        document.getElementById('out-bep').textContent = 'Tak tercapai';
+        document.getElementById('out-tvol').textContent = 'Tak tercapai';
+      }
+
+      document.getElementById('out-profit').textContent = fmtRp(profit);
+      document.getElementById('out-profit').className = 'text-sm sm:text-base font-mono font-bold mt-1 ' + (profit >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]');
+      document.getElementById('out-markup').textContent = `Markup atas VC: ${markupPct.toFixed(1)}%`;
+
+      const syBox = document.getElementById('sim-syariah-box');
+      if (cm <= 0) {
+        syBox.className = 'p-3.5 rounded-xl border border-[var(--error)] soft-error text-xs leading-relaxed space-y-1';
+        syBox.innerHTML = `<div class="font-bold text-[var(--error)]">🚨 Di Bawah Price Floor (Rugi per Unit)</div><p>Harga jual berada di bawah atau sama dengan biaya variabel. Secara bisnis tidak berkelanjutan dan jika disengaja untuk membunuh pesaing bisa masuk kategori <strong>predatory pricing</strong> (dilarang hukum &amp; prinsip <em>’adl</em>).</p>`;
+      } else if (markupPct > 35) {
+        syBox.className = 'p-3.5 rounded-xl border border-[var(--warning)] soft-warning text-xs leading-relaxed space-y-1';
+        syBox.innerHTML = `<div class="font-bold text-[var(--warning)]">⚠️ Radar Etika Syariah: Markup Cukup Tinggi (${markupPct.toFixed(1)}%)</div><p>Pastikan harga ini ditopang oleh <strong>Value-Added nyata</strong> (bukan monopoli kebutuhan pokok atau menyembunyikan informasi). Ingat rambu <strong>Alserhan Ch. 4</strong>: hindari margin eksesif (<em>ghabn fahisy</em>; sebagian ulama menyarankan kewajaran ≤30% bila tanpa diferensiasi khusus).</p>`;
+      } else if (profit < 0) {
+        syBox.className = 'p-3.5 rounded-xl border border-[var(--warning)] soft-warning text-xs leading-relaxed space-y-1';
+        syBox.innerHTML = `<div class="font-bold text-[var(--warning)]">📉 Margin Sehat, Tapi Volume Masih di Bawah BEP</div><p>Markup (${markupPct.toFixed(1)}%) sudah wajar &amp; adil, tetapi estimasi penjualan (${vol} cup) masih di bawah titik impas (${Math.ceil(fc / cm)} cup). Tingkatkan volume atau efisiensi <em>fixed cost</em>.</p>`;
+      } else {
+        syBox.className = 'p-3.5 rounded-xl border border-[var(--success)] soft-success text-xs leading-relaxed space-y-1';
+        syBox.innerHTML = `<div class="font-bold text-[var(--success)]">✅ Zona Harga Adil &amp; Sehat (Win-Win Covenant)</div><p>Harga berada di atas <em>price floor</em>, bisnis melampaui BEP (laba ${fmtRp(profit)}/bln), dan rasio markup (${markupPct.toFixed(1)}%) tetap terjaga dalam batas kewajaran <em>shared responsibility</em> (Alserhan Ch. 4).</p>`;
+      }
+
+      // Draw SVG Corridor Bar
+      const maxVal = 115000;
+      const xVc = Math.min(540, Math.max(40, (vc / maxVal) * 520 + 40));
+      const xP = Math.min(540, Math.max(40, (price / maxVal) * 520 + 40));
+      const xFairCeil = Math.min(550, Math.max(40, ((vc * 1.3) / maxVal) * 520 + 40));
+
+      document.getElementById('corridor-svg').innerHTML = `
+        <rect x="40" y="42" width="520" height="22" rx="11" fill="var(--secondary)" />
+        <rect x="40" y="42" width="${Math.max(0, xVc - 40)}" height="22" rx="11" fill="var(--error)" opacity="0.35" />
+        <rect x="${xVc}" y="42" width="${Math.max(0, xFairCeil - xVc)}" height="22" fill="var(--success)" opacity="0.35" />
+
+        <line x1="${xVc}" y1="30" x2="${xVc}" y2="74" stroke="var(--error)" stroke-width="2.5" />
+        <text x="${xVc}" y="22" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">Floor (VC)</text>
+
+        <line x1="${xFairCeil}" y1="36" x2="${xFairCeil}" y2="74" stroke="var(--success)" stroke-width="2" stroke-dasharray="3 2" />
+        <text x="${xFairCeil}" y="94" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="600">+30% Rambu</text>
+
+        <circle cx="${xP}" cy="53" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="2.5" />
+        <text x="${xP}" y="22" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">${Math.abs(xP - xVc) < 65 ? '' : 'Harga Anda'}</text>
+      `;
+    }
+
+    function resetPricingPreset() {
+      document.getElementById('sim-fc').value = 3000000;
+      document.getElementById('sim-vc').value = 48500;
+      document.getElementById('sim-price').value = 62000;
+      document.getElementById('sim-target').value = 2000000;
+      document.getElementById('sim-vol').value = 500;
+      updatePricingSim();
+    }
+
+    ['sim-fc', 'sim-vc', 'sim-price', 'sim-target', 'sim-vol'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePricingSim);
+    });
+
+    // ==================== MATRIX RENDERER ====================
+    function renderMatrix() {
+      const val = document.getElementById('matrix-filter').value;
+      const rows = val === 'all' ? MATRIX_ROWS : MATRIX_ROWS.filter(r => r.id === val);
+      document.getElementById('matrix-tbody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-[var(--background)] transition-colors">
+          <td class="py-3 px-3 font-bold text-[var(--primary)] align-top">${r.label}</td>
+          <td class="py-3 px-3 text-[var(--muted-foreground)] align-top leading-relaxed">${r.conv}</td>
+          <td class="py-3 px-3 text-[var(--foreground)] align-top leading-relaxed font-medium">${r.islam}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('matrix-filter').addEventListener('change', renderMatrix);
+
+    // ==================== GLOSSARY & FLASHCARDS ====================
+    let filteredTerms = [...GLOSSARY];
+
+    function filterGlossary() {
+      const q = document.getElementById('glossary-search').value.toLowerCase().trim();
+      const w = document.getElementById('glossary-week-filter').value;
+      filteredTerms = GLOSSARY.filter(item => {
+        const matchW = w === 'all' || item.w === w;
+        const matchQ = !q || item.term.toLowerCase().includes(q) || item.bahasa.toLowerCase().includes(q) || item.istilah.toLowerCase().includes(q);
+        return matchW && matchQ;
+      });
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderGlossaryList();
+      renderFlashcard();
+    }
+
+    function setGlossaryMode(mode) {
+      state.glossaryMode = mode;
+      const listBtn = document.getElementById('mode-list-btn');
+      const cardBtn = document.getElementById('mode-card-btn');
+      const listView = document.getElementById('glossary-list-view');
+      const cardView = document.getElementById('glossary-flashcard-view');
+
+      if (mode === 'list') {
+        listBtn.className = 'px-3 py-1.5 rounded-lg font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        cardBtn.className = 'px-3 py-1.5 rounded-lg font-semibold cursor-pointer text-[var(--muted-foreground)]';
+        listView.classList.remove('hidden');
+        cardView.classList.add('hidden');
+      } else {
+        cardBtn.className = 'px-3 py-1.5 rounded-lg font-semibold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        listBtn.className = 'px-3 py-1.5 rounded-lg font-semibold cursor-pointer text-[var(--muted-foreground)]';
+        cardView.classList.remove('hidden');
+        listView.classList.add('hidden');
+        renderFlashcard();
+      }
+    }
+
+    function renderGlossaryList() {
+      const el = document.getElementById('glossary-list-view');
+      if (!filteredTerms.length) {
+        el.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[var(--muted-foreground)]">Tidak ada istilah yang cocok dengan pencarianmu.</div>`;
+        return;
+      }
+      el.innerHTML = filteredTerms.map(t => `
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--foreground)]">${t.term}</h3>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold soft-primary text-[var(--primary)] uppercase">${t.w}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-[var(--muted-foreground)]"><strong class="text-[var(--primary)]">Secara Bahasa:</strong> ${t.bahasa}</p>
+          <p class="text-xs leading-relaxed text-[var(--foreground)]"><strong class="text-[var(--success)]">Secara Istilah:</strong> ${t.istilah}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('flashcard-flipped', state.fcFlipped);
+      if (!filteredTerms.length) {
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        document.getElementById('fc-term').textContent = 'Tidak ada kartu';
+        return;
+      }
+      const item = filteredTerms[state.fcIndex];
+      document.getElementById('fc-counter').textContent = `Kartu ${state.fcIndex + 1} / ${filteredTerms.length}`;
+      document.getElementById('fc-week').textContent = item.w.toUpperCase();
+      document.getElementById('fc-term').textContent = item.term;
+      document.getElementById('fc-term-back').textContent = item.term;
+      document.getElementById('fc-week-back').textContent = item.w.toUpperCase();
+      document.getElementById('fc-bahasa').textContent = ' ' + item.bahasa;
+      document.getElementById('fc-istilah').textContent = ' ' + item.istilah;
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    }
+    function nextFlashcard() {
+      if (!filteredTerms.length) return;
+      state.fcIndex = (state.fcIndex + 1) % filteredTerms.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+    function prevFlashcard() {
+      if (!filteredTerms.length) return;
+      state.fcIndex = (state.fcIndex - 1 + filteredTerms.length) % filteredTerms.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+    function shuffleFlashcards() {
+      for (let i = filteredTerms.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredTerms[i], filteredTerms[j]] = [filteredTerms[j], filteredTerms[i]];
+      }
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    document.getElementById('glossary-search').addEventListener('input', filterGlossary);
+    document.getElementById('glossary-week-filter').addEventListener('change', filterGlossary);
+
+    // ==================== TOULMIN CASE LAB ====================
+    function renderToulminCases() {
+      document.getElementById('toulmin-cases-list').innerHTML = TOULMIN_CASES.map((c, idx) => `
+        <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold soft-primary text-[var(--primary)]">${c.weeks}</span>
+            <button onclick="toggleToulmin('${c.id}')" id="btn-${c.id}" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer">
+              👁️ Buka Blueprint Toulmin
+            </button>
+          </div>
+          <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${c.title}</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">${c.scenario}</p>
+
+          <textarea rows="2" placeholder="Latihan singkat: tulis Claim / Grounds / Warrant versimu di sini sebelum membuka jawaban..." class="w-full p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"></textarea>
+
+          <div id="ans-${c.id}" class="hidden grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-xs font-bold text-[var(--primary)]">1. CLAIM (Tesis Utama)</div>
+              <p class="text-xs leading-relaxed text-[var(--foreground)]">${c.claim}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-xs font-bold text-[var(--warning)]">2. GROUNDS (Data &amp; Fakta)</div>
+              <p class="text-xs leading-relaxed text-[var(--foreground)]">${c.grounds}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+              <div class="text-xs font-bold text-[var(--success)]">3. WARRANT (Teori &amp; Dalil Syariah)</div>
+              <p class="text-xs leading-relaxed text-[var(--foreground)]">${c.warrant}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleToulmin(id) {
+      const box = document.getElementById('ans-' + id);
+      const btn = document.getElementById('btn-' + id);
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '🙈 Sembunyikan Blueprint' : '👁️ Buka Blueprint Toulmin';
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      container.innerHTML = QUIZ.map((item, idx) => {
+        const chosen = state.quizAnswers[idx];
+        const isAnswered = typeof chosen === 'number';
+        if (isAnswered) {
+          answeredCount++;
+          if (chosen === item.ans) correctCount++;
+        }
+
+        return `
+          <div class="p-4 rounded-2xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold soft-primary text-[var(--primary)]">Soal ${idx + 1} · ${item.w}</span>
+              ${isAnswered ? (chosen === item.ans
+                ? '<span class="text-xs font-bold text-[var(--success)]">✅ Benar</span>'
+                : '<span class="text-xs font-bold text-[var(--error)]">❌ Kurang Tepat</span>') : ''}
+            </div>
+            <p class="text-xs sm:text-sm font-semibold leading-relaxed text-[var(--foreground)]">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]';
+                if (isAnswered) {
+                  if (oIdx === item.ans) cls = 'soft-success border-[var(--success)] text-[var(--foreground)] font-semibold';
+                  else if (oIdx === chosen) cls = 'soft-error border-[var(--error)] text-[var(--foreground)]';
+                  else cls = 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] opacity-70';
+                }
+                return `
+                  <button onclick="answerQuiz(${idx}, ${oIdx})" ${isAnswered ? 'disabled' : ''} class="text-left p-3 rounded-xl border text-xs leading-relaxed transition-all ${isAnswered ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+                    <span class="font-bold mr-1">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${isAnswered ? `
+              <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs leading-relaxed text-[var(--muted-foreground)]">
+                <strong class="text-[var(--primary)]">Pembahasan:</strong> ${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-live-score').textContent = `Skor: ${correctCount} / ${QUIZ.length}`;
+      if (answeredCount === QUIZ.length) {
+        if (state.bestScore === null || correctCount > state.bestScore) {
+          state.bestScore = correctCount;
+          saveState();
+          updateProgressUI();
+        }
+      }
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (typeof state.quizAnswers[qIdx] === 'number') return;
+      state.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      state.quizAnswers = {};
+      renderQuiz();
+    }
+
+    // ==================== PROGRESS UI ====================
+    function updateProgressUI() {
+      const doneCount = Object.values(state.mastered).filter(Boolean).length;
+      const pct = Math.round((doneCount / 6) * 100);
+      document.getElementById('progress-label').textContent = `${doneCount} / 6 Minggu (${pct}%)`;
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('best-quiz-score').textContent = state.bestScore !== null ? `${state.bestScore} / 12` : '-';
+    }
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      state.mastered = {};
+      state.bestScore = null;
+      state.quizAnswers = {};
+      saveState();
+      updateProgressUI();
+      renderWeekPills();
+      renderWeekDetail();
+      renderQuiz();
+    });
+
+    // ==================== INIT ====================
+    switchTab('map');
+    setLens('all');
+    renderWeekPills();
+    renderWeekDetail();
+    updatePricingSim();
+    renderMatrix();
+    setGlossaryMode('list');
+    renderGlossaryList();
+    renderToulminCases();
+    renderQuiz();
+    updateProgressUI();
+  </script>
+</body>
+</html>
